@@ -1,6 +1,6 @@
 # Bob’s List — updated application
 
-## What is included
+## What is included (v3)
 - `index.html` — application structure and navigation
 - `styles.css` — responsive mobile-first visual design
 - `app.js` — seasonal browsing, search, filters, evidence views and shopping-list behaviour
