@@ -1,4 +1,4 @@
-const CACHE_NAME = "bobs-list-v2026.12.28-3";
+const CACHE_NAME = "bobs-list-v2026.12.28-4";
 const ASSETS = [
   "./",
   "./styles.css",

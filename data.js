@@ -1,338 +1,6298 @@
 window.BOBS_DATA = {
-  meta: {
-    status: "draft-unverified",
-    note: "Verify monthly origins against current UK retailer supply chains before launch"
+  "meta": {
+    "status": "research-backed-draft",
+    "note": "UK seasonality and import origin evidence are separate. Month-specific origin leads supplied by the user remain unverified unless source evidence is explicitly attached. Import partner rankings are not quality rankings. Organic priority is not a health-risk score.",
+    "referenceDate": "2026-12-28",
+    "produceCount": 146,
+    "sources": [
+      {
+        "id": "S01",
+        "organisation": "BDA / Vegetarian Society",
+        "title": "UK seasonal fruit and vegetable calendar",
+        "date": "Live webpage; accessed 28 Dec 2026",
+        "use": "UK month-by-month seasonal availability; primary domestic calendar",
+        "url": "https://www.bda.uk.com/food-health/your-health/sustainable-diets/seasonal-fruit-and-veg-a-handy-guide.html",
+        "limitation": "High for broad UK seasonal availability; calendar not a strict field-harvest specification."
+      },
+      {
+        "id": "S02",
+        "organisation": "Creed Foodservice",
+        "title": "British seasonality calendar",
+        "date": "Live webpage; accessed 28 Dec 2026",
+        "use": "Independent commercial cross-check for British-grown produce availability",
+        "url": "https://www.creedfoodservice.co.uk/pages/seasonality-calendar",
+        "limitation": "Medium; useful cross-check, not a government dataset."
+      },
+      {
+        "id": "S03",
+        "organisation": "Defra",
+        "title": "Horticulture statistics 2025",
+        "date": "Updated 25 Jun 2026",
+        "use": "UK production, imports/exports and aggregate origin shares",
+        "url": "https://www.gov.uk/government/statistics/latest-horticulture-statistics/horticulture-statistics-2025",
+        "limitation": "High for national totals and country shares; country figures are value shares, not product quality rankings."
+      },
+      {
+        "id": "S04",
+        "organisation": "Defra",
+        "title": "UK Food Security Report 2024: Theme 2 – UK Food Supply Sources",
+        "date": "Published 11 Dec 2024",
+        "use": "Seasonality versus locality, food sourcing, water and climate risks",
+        "url": "https://www.gov.uk/government/statistics/united-kingdom-food-security-report-2024/united-kingdom-food-security-report-2024-theme-2-uk-food-supply-sources",
+        "limitation": "High for broad policy/evidence framing; not a live crop-by-crop score."
+      },
+      {
+        "id": "S05",
+        "organisation": "HSE / Defra",
+        "title": "UK competent authorities for pesticide residues in food: annual report for 2025",
+        "date": "Published 30 Oct 2026",
+        "use": "GB 2025 crop sample counts, multiple-pesticide counts and MRL exceedances",
+        "url": "https://www.gov.uk/government/publications/uk-competent-authority-for-pesticide-residues-in-food-2025-report/uk-competent-authorities-for-pesticide-residues-in-food-annual-report-for-2025",
+        "limitation": "High for government monitoring results; sampled commodities vary and MRL exceedance is not itself a consumer risk conclusion."
+      },
+      {
+        "id": "S06",
+        "organisation": "HSE / Defra",
+        "title": "Pesticide residues in food dataset",
+        "date": "Live dataset; accessed 28 Dec 2026",
+        "use": "Individual samples, origin labels and pesticides detected; essential for future origin-specific analysis",
+        "url": "https://www.data.gov.uk/dataset/5d5028ef-9918-4ab7-8755-81f3ad06f308/pesticide-residues-in-food",
+        "limitation": "High; requires raw ODS analysis and careful matching of crop names."
+      },
+      {
+        "id": "S07",
+        "organisation": "Pesticide Action Network UK",
+        "title": "Latest Dirty Dozen list of produce containing multiple pesticide residues",
+        "date": "Published 7 Dec 2026; based on 2025 monitoring data",
+        "use": "PAN UK’s 2026 multiple-residue prevalence figures and its rationale for organic purchasing priorities",
+        "url": "https://www.pan-uk.org/latest-dirty-dozen-list-of-produce-containing-multiple-pesticide-residues/",
+        "limitation": "Advocacy analysis of official monitoring data; keep PAN percentages separate from HSE raw summary counts."
+      },
+      {
+        "id": "S08",
+        "organisation": "Defra",
+        "title": "Organic farming: how to get certification and funding in Great Britain",
+        "date": "Last updated 13 Jul 2023",
+        "use": "UK organic certification and permitted-input principles",
+        "url": "https://www.gov.uk/guidance/organic-farming-how-to-get-certification-and-apply-for-funding",
+        "limitation": "High for regulatory requirements; organic does not mean pesticide-free."
+      },
+      {
+        "id": "S09",
+        "organisation": "Soil Association",
+        "title": "What is organic farming?",
+        "date": "Live webpage; accessed 28 Dec 2026",
+        "use": "Organic farming system principles: soil, biodiversity, crop rotations and restricted artificial inputs",
+        "url": "https://www.soilassociation.org/what-we-do/farming-and-forestry/what-is-agroecology/organic-farming/",
+        "limitation": "Useful sector source; distinguish evidence-backed general benefits from product-specific pesticide residues."
+      },
+      {
+        "id": "S10",
+        "organisation": "FAO",
+        "title": "FAO Crop Calendar",
+        "date": "Live platform; accessed 28 Dec 2026",
+        "use": "Country- and crop-specific harvest calendar lookup framework",
+        "url": "https://cropcalendar.apps.fao.org/?language=en&pagename=/welcome.do",
+        "limitation": "Global calendar covers 100+ crops in 50+ countries; individual origin-month checks still required."
+      },
+      {
+        "id": "S11",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of fresh tomatoes by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/070200",
+        "limitation": "Trade origins only; not a quality, safety or environmental ranking."
+      },
+      {
+        "id": "S12",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of avocados by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/080440",
+        "limitation": "Trade origins only; not a quality, safety or environmental ranking."
+      },
+      {
+        "id": "S13",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of bananas by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/080300",
+        "limitation": "Trade origins only; bananas include plantains in HS code."
+      },
+      {
+        "id": "S14",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of strawberries by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/081010",
+        "limitation": "Trade origins only; not a quality, safety or environmental ranking."
+      },
+      {
+        "id": "S15",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of oranges by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/080510",
+        "limitation": "Trade origins only; not a quality, safety or environmental ranking."
+      },
+      {
+        "id": "S16",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of apples by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/080810",
+        "limitation": "Trade origins only; domestic UK production not included in import partner rankings."
+      },
+      {
+        "id": "S17",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of fresh grapes by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/080610",
+        "limitation": "Trade origins only; not a quality, safety or environmental ranking."
+      },
+      {
+        "id": "S18",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of onions and shallots by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/070310",
+        "limitation": "Trade origins only; not a quality, safety or environmental ranking."
+      },
+      {
+        "id": "S19",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of carrots and turnips by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/070610",
+        "limitation": "Trade origins only; not a quality, safety or environmental ranking."
+      },
+      {
+        "id": "S20",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of pears and quinces by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/080820",
+        "limitation": "Trade origins only; not a quality, safety or environmental ranking."
+      },
+      {
+        "id": "S21",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of cucumbers and gherkins by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/070700",
+        "limitation": "Trade origins only; not a quality, safety or environmental ranking."
+      },
+      {
+        "id": "S22",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of garlic by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/070320",
+        "limitation": "Trade origins only; not a quality, safety or environmental ranking."
+      },
+      {
+        "id": "S23",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of lemons and limes by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade values; total quantity unavailable in page output",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/080530",
+        "limitation": "Trade origins only; no total import quantity was exposed in the retrieved page."
+      },
+      {
+        "id": "S24",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of raspberries, blackberries, mulberries and loganberries by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/081020",
+        "limitation": "HS grouping includes several berry types."
+      },
+      {
+        "id": "S25",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of pineapples by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/080430",
+        "limitation": "Trade origins only; not a quality, safety or environmental ranking."
+      },
+      {
+        "id": "S26",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of cauliflower and headed broccoli by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners; total quantity unavailable in page output",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/070410",
+        "limitation": "Combined HS category; top partners are not a separate broccoli ranking."
+      },
+      {
+        "id": "S27",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of melons and watermelons by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/080710",
+        "limitation": "HS grouping combines melon and watermelon."
+      },
+      {
+        "id": "S28",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of lettuce by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/070519",
+        "limitation": "This HS line excludes cabbage lettuce."
+      },
+      {
+        "id": "S29",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of cabbage/kohlrabi/kale group by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners; commodity group is broader than cabbage",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/070490",
+        "limitation": "Grouped HS category includes several brassicas; do not interpret as a pure cabbage ranking."
+      },
+      {
+        "id": "S30",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of capsicum and pimenta by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/070960",
+        "limitation": "HS category covers peppers/chillies, not all varieties separately."
+      },
+      {
+        "id": "S31",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of cherries by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/080920",
+        "limitation": "Trade origins only; not a quality, safety or environmental ranking."
+      },
+      {
+        "id": "S32",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of potatoes by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/070190",
+        "limitation": "HS code covers 'other' fresh/chilled potatoes, not all UK potato trade."
+      },
+      {
+        "id": "S33",
+        "organisation": "World Bank WITS / UN Comtrade",
+        "title": "UK imports of sweet potatoes by country, 2025",
+        "date": "2025 trade data; accessed 28 Dec 2026",
+        "use": "Commodity-specific top UK import partners and trade volumes/values",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/GBR/year/2025/tradeflow/Imports/partner/ALL/product/071420",
+        "limitation": "Trade origins only; not a quality, safety or environmental ranking."
+      },
+      {
+        "id": "S34",
+        "organisation": "Comunidad de Madrid",
+        "title": "Spanish citrus harvest and seasonality guide",
+        "date": "Published circa 2021; live page accessed 28 Dec 2026",
+        "use": "Spanish orange and citrus harvest windows by type",
+        "url": "https://www.comunidad.madrid/salud/naranjas-nacionales-sabe-identificarlas",
+        "limitation": "Regional government source; varietal harvest windows, not all Spanish production regions."
+      },
+      {
+        "id": "S35",
+        "organisation": "Post-Harvest Innovation / Citrus Research International",
+        "title": "South African citrus season overview",
+        "date": "Live page; accessed 28 Dec 2026",
+        "use": "South African citrus season March to November",
+        "url": "https://postharvestinnovation.org.za/commodities/citrus/",
+        "limitation": "Industry research source; national seasonal overview."
+      },
+      {
+        "id": "S36",
+        "organisation": "PROMPERÚ / Peru.info",
+        "title": "The avocado route: Peru’s green gold",
+        "date": "Live page; accessed 28 Dec 2026",
+        "use": "Peruvian avocado year-round production, peak March to September",
+        "url": "https://peru.info/en-us/foreign-trade/blogperu/7/29/the-avocado-route-perus-green-gold",
+        "limitation": "Official Peruvian trade promotion source; marketing source, use for harvest timing only."
+      },
+      {
+        "id": "S37",
+        "organisation": "CBI – Centre for the Promotion of Imports from developing countries",
+        "title": "European avocado market competition and supply calendar",
+        "date": "2025 update; accessed 28 Dec 2026",
+        "use": "Peruvian avocado supply window April to September; Europe supply context",
+        "url": "https://www.cbi.eu/market-information/fresh-fruit-vegetables/avocados/market-entry/3-competition",
+        "limitation": "Useful market research; notes Peru as a major European supplier and its seasonal window."
+      },
+      {
+        "id": "S38",
+        "organisation": "University of Florida IFAS",
+        "title": "Strawberries beyond the USA: A success story from Egypt",
+        "date": "Live page; accessed 28 Dec 2026",
+        "use": "Egyptian strawberry production begins in November and extends into early spring",
+        "url": "https://ask.ifas.ufl.edu/publication/HS1411",
+        "limitation": "University extension source; crop calendar context."
+      },
+      {
+        "id": "S39",
+        "organisation": "Rika Morocco",
+        "title": "Raspberries",
+        "date": "Live page; accessed 28 Dec 2026",
+        "use": "Moroccan raspberry harvest October to June",
+        "url": "https://rika.ma/our-products/raspberries/",
+        "limitation": "Grower/exporter source; useful but not independent verification."
+      },
+      {
+        "id": "S40",
+        "organisation": "Communications Earth & Environment / Nature Portfolio",
+        "title": "Organic food has lower environmental impacts per area unit and similar climate impacts per mass unit compared to conventional",
+        "date": "2024; accessed 28 Dec 2026",
+        "use": "Review of 100 life-cycle assessment studies; organic system trade-offs per area and per kg, biodiversity loss, ecotoxicity and land use",
+        "url": "https://www.nature.com/articles/s43247-024-01415-6",
+        "limitation": "Peer-reviewed review; findings depend on functional unit and available impact categories; not a crop-specific UK shopping ranking."
+      },
+      {
+        "id": "S41",
+        "organisation": "Environmental Impact Assessment Review",
+        "title": "Comparison of organic and conventional cropping systems: A systematic review of life cycle assessment studies",
+        "date": "Sep 2023; accessed 28 Dec 2026",
+        "use": "Systematic review/meta-analysis of 77 pairwise LCA studies; overall trends and crop-specific exceptions",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0195925523001531",
+        "limitation": "Peer-reviewed systematic review; heterogeneity in methods and outcomes; some crop-specific exceptions, including fruit crop differences."
+      }
+    ],
+    "appName": "Bob's List",
+    "version": "2.0.0",
+    "methodology": "UK seasonality, UK import trade, pesticide monitoring and organic-system evidence are distinct datasets. Origin trade rankings are not quality or sustainability rankings. Unknown evidence is shown as unknown.",
+    "lastReviewed": "2026-12-28"
   },
-
-  months: [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December"
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
   ],
-
-  aisles: [
+  "aisles": [
     "Fresh Produce",
     "Chilled & Dairy",
     "Bakery",
     "Cupboard",
     "Other"
   ],
-
-  staples: [
-    { name: "Semi-skimmed milk", aisle: "Chilled & Dairy" },
-    { name: "Free-range eggs", aisle: "Chilled & Dairy" },
-    { name: "Greek yoghurt", aisle: "Chilled & Dairy" },
-    { name: "Sourdough loaf", aisle: "Bakery" },
-    { name: "Extra virgin olive oil", aisle: "Cupboard" },
-    { name: "Tinned chopped tomatoes", aisle: "Cupboard" },
-    { name: "Salted butter", aisle: "Chilled & Dairy" }
+  "staples": [
+    {
+      "name": "Semi-skimmed milk",
+      "aisle": "Chilled & Dairy"
+    },
+    {
+      "name": "Free-range eggs",
+      "aisle": "Chilled & Dairy"
+    },
+    {
+      "name": "Greek yoghurt",
+      "aisle": "Chilled & Dairy"
+    },
+    {
+      "name": "Sourdough loaf",
+      "aisle": "Bakery"
+    },
+    {
+      "name": "Extra virgin olive oil",
+      "aisle": "Cupboard"
+    },
+    {
+      "name": "Tinned chopped tomatoes",
+      "aisle": "Cupboard"
+    },
+    {
+      "name": "Salted butter",
+      "aisle": "Chilled & Dairy"
+    }
   ],
-
-  produce: [
+  "produce": [
     {
-      id: "forced-rhubarb",
-      name: "Forced Rhubarb",
-      category: "uk",
-      months: {
-        1: { status: "peak", origin: "🇬🇧 Yorkshire Triangle" },
-        2: { status: "peak", origin: "🇬🇧 Yorkshire Triangle" },
-        3: { status: "in-season", origin: "🇬🇧 Yorkshire / UK" }
-      }
+      "id": "apple",
+      "name": "Apple",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "high",
+      "organicEvidence": "High – PAN UK 2026 Dirty Dozen",
+      "panMultipleResiduePercent": 61,
+      "hseSamplesTested": 75,
+      "hseMultipleResidueSamples": 46,
+      "hseAboveMrlSamples": 0,
+      "hseMultipleResiduePercent": 61.3,
+      "commonUkImportOrigins": [
+        "France",
+        "South Africa",
+        "Italy",
+        "Chile",
+        "New Zealand"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S05",
+        "S07",
+        "S16"
+      ],
+      "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate."
     },
     {
-      id: "parsnips",
-      name: "Parsnips",
-      category: "uk",
-      tags: ["everyday"],
-      months: {
-        1: { status: "peak", origin: "🇬🇧 UK — Frost-sweetened" },
-        2: { status: "peak", origin: "🇬🇧 UK — Winter crop" },
-        10: { status: "in-season", origin: "🇬🇧 UK" },
-        11: { status: "peak", origin: "🇬🇧 UK — Frost-sweetened" },
-        12: { status: "peak", origin: "🇬🇧 UK — Frost-sweetened" }
-      }
+      "id": "avocado",
+      "name": "Avocado",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority; consider wider farming and water impacts separately",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Peru",
+        "Israel",
+        "Chile",
+        "South Africa",
+        "Colombia"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Peel normally discarded; this is a preparation distinction, not a pesticide-free guarantee.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S12",
+        "S36",
+        "S37",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
     },
     {
-      id: "purple-sprouting-broccoli",
-      name: "Purple Sprouting Broccoli",
-      category: "uk",
-      tags: ["everyday"],
-      months: {
-        2: { status: "peak", origin: "🇬🇧 UK" },
-        3: { status: "peak", origin: "🇬🇧 UK" },
-        4: { status: "in-season", origin: "🇬🇧 UK" }
-      }
+      "id": "banana",
+      "name": "Banana",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Colombia",
+        "Costa Rica",
+        "Dominican Republic",
+        "Belize",
+        "Ecuador"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Peel normally discarded; origin and farming certification may still matter.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S13",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
     },
     {
-      id: "asparagus",
-      name: "British Asparagus",
-      category: "uk",
-      months: {
-        4: { status: "in-season", origin: "🇬🇧 Wye Valley / UK" },
-        5: { status: "peak", origin: "🇬🇧 UK — Short peak window" },
-        6: { status: "peak", origin: "🇬🇧 UK — Last weeks" }
-      }
+      "id": "blackberry",
+      "name": "Blackberry",
+      "category": "uk",
+      "months": {
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
     },
     {
-      id: "strawberries",
-      name: "Strawberries",
-      category: "uk",
-      months: {
-        5: { status: "in-season", origin: "🇬🇧 Kent / Lancashire" },
-        6: { status: "peak", origin: "🇬🇧 UK — Peak sweetness" },
-        7: { status: "peak", origin: "🇬🇧 UK — Sweetest crop" },
-        8: { status: "in-season", origin: "🇬🇧 UK" }
-      }
+      "id": "blackcurrant",
+      "name": "Blackcurrant",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
     },
     {
-      id: "raspberries",
-      name: "Raspberries",
-      category: "uk",
-      months: {
-        6: { status: "in-season", origin: "🇬🇧 UK" },
-        7: { status: "peak", origin: "🇬🇧 Scotland / UK" },
-        8: { status: "peak", origin: "🇬🇧 Scotland / UK" },
-        9: { status: "in-season", origin: "🇬🇧 UK" }
-      }
+      "id": "blueberry",
+      "name": "Blueberry",
+      "category": "uk",
+      "months": {
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
     },
     {
-      id: "cox-gala-apples",
-      name: "Cox & Gala Apples",
-      category: "uk",
-      months: {
-        9: { status: "peak", origin: "🇬🇧 Kent / Herefordshire" },
-        10: { status: "peak", origin: "🇬🇧 UK — Fresh harvest" },
-        11: { status: "in-season", origin: "🇬🇧 UK" }
-      }
+      "id": "cherry",
+      "name": "Cherry",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Spain",
+        "Chile",
+        "South Africa",
+        "Canada",
+        "Argentina"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S31"
+      ],
+      "evidenceNote": null
     },
     {
-      id: "brussels-sprouts",
-      name: "Brussels Sprouts",
-      category: "uk",
-      tags: ["everyday"],
-      months: {
-        10: { status: "in-season", origin: "🇬🇧 UK" },
-        11: { status: "peak", origin: "🇬🇧 UK" },
-        12: { status: "peak", origin: "🇬🇧 UK — Sweetest after frost" },
-        1: { status: "in-season", origin: "🇬🇧 UK" }
-      }
+      "id": "coconut",
+      "name": "Coconut",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Sri Lanka",
+        "Thailand",
+        "Vietnam",
+        "Philippines",
+        "Indonesia"
+      ],
+      "originEvidenceType": "Candidate origins; no dedicated 2025 trade extraction",
+      "skinHandlingNote": "Hard outer husk/shell discarded; supply-chain factors may matter more for household choice.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
     },
     {
-      id: "kale",
-      name: "Cavolo Nero & Kale",
-      category: "uk",
-      tags: ["everyday"],
-      months: {
-        1: { status: "peak", origin: "🇬🇧 UK" },
-        2: { status: "in-season", origin: "🇬🇧 UK" },
-        9: { status: "in-season", origin: "🇬🇧 UK" },
-        10: { status: "peak", origin: "🇬🇧 UK" },
-        11: { status: "peak", origin: "🇬🇧 UK" },
-        12: { status: "peak", origin: "🇬🇧 UK" }
-      }
+      "id": "cranberry",
+      "name": "Cranberry",
+      "category": "uk",
+      "months": {
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
     },
     {
-      id: "mangoes",
-      name: "Mangoes",
-      category: "exotic",
-      months: {
-        1: { status: "peak", origin: "🇵🇪 Peru — Kent / Keitt" },
-        2: { status: "peak", origin: "🇵🇪 Peru — Kent" },
-        3: { status: "in-season", origin: "🇵🇪 Peru / 🇧🇷 Brazil" },
-        4: { status: "peak", origin: "🇮🇳 India — Alphonso / Kesar" },
-        5: { status: "peak", origin: "🇮🇳 India — Alphonso / Kesar" },
-        6: { status: "peak", origin: "🇵🇰 Pakistan — Sindhri / Chaunsa" },
-        7: { status: "peak", origin: "🇵🇰 Pakistan — Chaunsa" },
-        8: { status: "in-season", origin: "🇲🇽 Mexico / 🇧🇷 Brazil" },
-        9: { status: "in-season", origin: "🇪🇸 Spain — Osteen" },
-        10: { status: "in-season", origin: "🇪🇸 Spain / 🇧🇷 Brazil" },
-        11: { status: "in-season", origin: "🇧🇷 Brazil / 🇵🇪 Peru" },
-        12: { status: "peak", origin: "🇵🇪 Peru — Kent / Keitt" }
-      }
+      "id": "damson",
+      "name": "Damson",
+      "category": "uk",
+      "months": {
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
     },
     {
-      id: "lychees",
-      name: "Lychees",
-      category: "exotic",
-      months: {
-        1: { status: "peak", origin: "🇿🇦 South Africa / 🇲🇬 Madagascar" },
-        2: { status: "in-season", origin: "🇿🇦 South Africa" },
-        6: { status: "in-season", origin: "🇨🇳 China / 🇹🇭 Thailand" },
-        12: { status: "peak", origin: "🇿🇦 South Africa / 🇲🇬 Madagascar" }
-      }
+      "id": "dates",
+      "name": "Dates",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Tunisia",
+        "Israel",
+        "Saudi Arabia",
+        "UAE",
+        "Egypt"
+      ],
+      "originEvidenceType": "Candidate origins; no dedicated 2025 trade extraction",
+      "skinHandlingNote": "Often dried/processed; check product and origin labels.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S08"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
     },
     {
-      id: "papaya",
-      name: "Papaya",
-      category: "exotic",
-      months: {
-        1: { status: "in-season", origin: "🇧🇷 Brazil" },
-        2: { status: "peak", origin: "🇧🇷 Brazil" },
-        3: { status: "peak", origin: "🇧🇷 Brazil" },
-        11: { status: "in-season", origin: "🇧🇷 Brazil" },
-        12: { status: "in-season", origin: "🇧🇷 Brazil" }
-      }
+      "id": "dragon-fruit",
+      "name": "Dragon fruit",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Vietnam",
+        "Thailand",
+        "Ecuador",
+        "Colombia"
+      ],
+      "originEvidenceType": "Candidate origins; no dedicated 2025 trade extraction",
+      "skinHandlingNote": "Outer skin discarded; no pesticide-free inference.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
     },
     {
-      id: "pomegranates",
-      name: "Pomegranates",
-      category: "exotic",
-      months: {
-        1: { status: "in-season", origin: "🇪🇸 Spain / 🇹🇷 Turkey" },
-        10: { status: "peak", origin: "🇹🇷 Turkey / 🇪🇸 Spain" },
-        11: { status: "peak", origin: "🇹🇷 Turkey / 🇪🇸 Spain" },
-        12: { status: "peak", origin: "🇪🇸 Spain / 🇹🇷 Turkey" }
-      }
+      "id": "elderberry",
+      "name": "Elderberry",
+      "category": "uk",
+      "months": {
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
     },
     {
-      id: "figs",
-      name: "Fresh Figs",
-      category: "exotic",
-      months: {
-        8: { status: "peak", origin: "🇹🇷 Turkey — Black Bursa" },
-        9: { status: "peak", origin: "🇹🇷 Turkey — Black Bursa" },
-        10: { status: "in-season", origin: "🇹🇷 Turkey / 🇬🇷 Greece" }
-      }
+      "id": "figs",
+      "name": "Figs",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Monitor – HSE recorded MRL exceedances in 2025; not a consumer-risk ranking",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": 97,
+      "hseMultipleResidueSamples": 2,
+      "hseAboveMrlSamples": 4,
+      "hseMultipleResiduePercent": 2.1,
+      "commonUkImportOrigins": [
+        "Turkey",
+        "Spain",
+        "Brazil",
+        "South Africa"
+      ],
+      "originEvidenceType": "HSE tested in 2025; import origins not ranked here",
+      "skinHandlingNote": "Skin is commonly eaten; wash. HSE found 4 exceedance samples from 97 tested.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S05",
+        "S06"
+      ],
+      "evidenceNote": "HSE MRL exceedance counts should not be interpreted as consumer risk; consult HSE risk assessment and context. No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
     },
     {
-      id: "passionfruit",
-      name: "Passionfruit",
-      category: "exotic",
-      months: {
-        1: { status: "in-season", origin: "🇨🇴 Colombia / 🇿🇦 South Africa" },
-        2: { status: "peak", origin: "🇿🇦 South Africa / 🇰🇪 Kenya" },
-        3: { status: "peak", origin: "🇿🇦 South Africa / 🇰🇪 Kenya" },
-        7: { status: "in-season", origin: "🇨🇴 Colombia / 🇻🇳 Vietnam" },
-        8: { status: "in-season", origin: "🇨🇴 Colombia / 🇻🇳 Vietnam" },
-        12: { status: "in-season", origin: "🇨🇴 Colombia / 🇿🇦 South Africa" }
-      }
+      "id": "gooseberry",
+      "name": "Gooseberry",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
     },
     {
-      id: "blood-oranges",
-      name: "Blood Oranges",
-      category: "citrus",
-      months: {
-        1: { status: "peak", origin: "🇮🇹 Sicily — Tarocco / Moro" },
-        2: { status: "peak", origin: "🇮🇹 Sicily — Tarocco / Moro" },
-        3: { status: "peak", origin: "🇮🇹 Sicily — Sanguinello" },
-        12: { status: "in-season", origin: "🇮🇹 Sicily — Early Moro" }
-      }
+      "id": "grapefruit",
+      "name": "Grapefruit",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Spain",
+        "South Africa",
+        "Turkey",
+        "Israel"
+      ],
+      "originEvidenceType": "Candidate origins; not a separate 2025 trade line in this workbook",
+      "skinHandlingNote": "Peel normally discarded; wash if zesting.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S34",
+        "S35",
+        "S10"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
     },
     {
-      id: "clementines",
-      name: "Clementines & Easy Peelers",
-      category: "citrus",
-      months: {
-        1: { status: "peak", origin: "🇪🇸 Spain / 🇲🇦 Morocco" },
-        2: { status: "in-season", origin: "🇪🇸 Spain — Nadorcott" },
-        11: { status: "peak", origin: "🇪🇸 Spain — Leafy clementines" },
-        12: { status: "peak", origin: "🇪🇸 Spain — Peak sweetness" }
-      }
+      "id": "grapes",
+      "name": "Grapes",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "high",
+      "organicEvidence": "High – PAN UK 2026 Dirty Dozen",
+      "panMultipleResiduePercent": 94,
+      "hseSamplesTested": 109,
+      "hseMultipleResidueSamples": 1,
+      "hseAboveMrlSamples": 1,
+      "hseMultipleResiduePercent": 0.9,
+      "commonUkImportOrigins": [
+        "South Africa",
+        "Spain",
+        "Egypt",
+        "Peru",
+        "Italy"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Eat whole skin; reported PAN multiple-residue figure has a discrepancy against HSE summary table (see Pesticide evidence).",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S17",
+        "S07",
+        "S05"
+      ],
+      "evidenceNote": "PAN/HSE discrepancy: PAN UK says 94%; HSE GB 2025 summary table states 1/109 samples with >1 pesticide. Reconcile raw BNA data before using either as a definitive prevalence measure. PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate. No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
     },
     {
-      id: "stone-fruit",
-      name: "Peaches & Nectarines",
-      category: "citrus",
-      months: {
-        6: { status: "in-season", origin: "🇪🇸 Spain" },
-        7: { status: "peak", origin: "🇪🇸 Spain / 🇮🇹 Italy" },
-        8: { status: "peak", origin: "🇪🇸 Spain / 🇮🇹 Italy" },
-        9: { status: "in-season", origin: "🇪🇸 Spain" }
-      }
+      "id": "greengage",
+      "name": "Greengage",
+      "category": "uk",
+      "months": {
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
     },
     {
-      id: "grapes",
-      name: "Grapes",
-      category: "citrus",
-      months: {
-        1: { status: "peak", origin: "🇿🇦 South Africa / 🇵🇪 Peru" },
-        2: { status: "peak", origin: "🇿🇦 South Africa / 🇵🇪 Peru" },
-        8: { status: "in-season", origin: "🇪🇸 Spain / 🇮🇹 Italy" },
-        9: { status: "peak", origin: "🇪🇸 Spain / 🇮🇹 Italy" },
-        10: { status: "in-season", origin: "🇪🇸 Spain" },
-        12: { status: "in-season", origin: "🇿🇦 South Africa / 🇵🇪 Peru" }
-      }
+      "id": "guava",
+      "name": "Guava",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Brazil",
+        "India",
+        "Pakistan",
+        "Kenya",
+        "Mexico"
+      ],
+      "originEvidenceType": "Candidate origins; no dedicated 2025 trade extraction",
+      "skinHandlingNote": "Skin may be eaten; wash thoroughly.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
     },
     {
-      id: "cherries",
-      name: "Cherries",
-      category: "citrus",
-      months: {
-        6: { status: "peak", origin: "🇬🇧 UK / 🇪🇸 Spain" },
-        7: { status: "peak", origin: "🇬🇧 UK — Peak window" },
-        12: { status: "in-season", origin: "🇨🇱 Chile" }
-      }
+      "id": "kiwi",
+      "name": "Kiwi",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Italy",
+        "Greece",
+        "New Zealand",
+        "Chile"
+      ],
+      "originEvidenceType": "Candidate origins; no dedicated 2025 trade extraction",
+      "skinHandlingNote": "Skin edible on some varieties; wash if eating skin.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
     },
     {
-      id: "avocados",
-      name: "Hass Avocados",
-      category: "everyday",
-      months: {
-        1: { status: "peak", origin: "🇪🇸 Spain / 🇮🇱 Israel" },
-        2: { status: "peak", origin: "🇪🇸 Spain / 🇲🇦 Morocco" },
-        3: { status: "in-season", origin: "🇪🇸 Spain / 🇲🇦 Morocco" },
-        4: { status: "in-season", origin: "🇵🇪 Peru" },
-        5: { status: "peak", origin: "🇵🇪 Peru / 🇿🇦 South Africa" },
-        6: { status: "peak", origin: "🇵🇪 Peru / 🇿🇦 South Africa" },
-        7: { status: "peak", origin: "🇵🇪 Peru / 🇿🇦 South Africa" },
-        8: { status: "in-season", origin: "🇵🇪 Peru / 🇿🇦 South Africa" },
-        9: { status: "in-season", origin: "🇨🇱 Chile / 🇨🇴 Colombia" },
-        10: { status: "in-season", origin: "🇨🇱 Chile / 🇲🇽 Mexico" },
-        11: { status: "in-season", origin: "🇪🇸 Spain / 🇨🇱 Chile" },
-        12: { status: "peak", origin: "🇪🇸 Spain / 🇮🇱 Israel" }
-      }
+      "id": "lemon",
+      "name": "Lemon",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Spain",
+        "South Africa",
+        "Brazil",
+        "Vietnam",
+        "Italy"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking for lemons/limes combined)",
+      "skinHandlingNote": "If using zest, wash the whole fruit and consider organic where zest is used often.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S23",
+        "S34",
+        "S35"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
     },
     {
-      id: "vine-tomatoes",
-      name: "Vine Tomatoes",
-      category: "everyday",
-      months: {
-        1: { status: "in-season", origin: "🇪🇸 Spain / 🇲🇦 Morocco" },
-        2: { status: "in-season", origin: "🇪🇸 Spain / 🇲🇦 Morocco" },
-        3: { status: "in-season", origin: "🇪🇸 Spain" },
-        4: { status: "in-season", origin: "🇳🇱 Netherlands / 🇬🇧 UK" },
-        5: { status: "in-season", origin: "🇬🇧 Isle of Wight / UK" },
-        6: { status: "peak", origin: "🇬🇧 UK" },
-        7: { status: "peak", origin: "🇬🇧 UK" },
-        8: { status: "peak", origin: "🇬🇧 UK" },
-        9: { status: "peak", origin: "🇬🇧 UK" },
-        10: { status: "in-season", origin: "🇬🇧 UK / 🇪🇸 Spain" },
-        11: { status: "in-season", origin: "🇪🇸 Spain / 🇲🇦 Morocco" },
-        12: { status: "in-season", origin: "🇪🇸 Spain / 🇲🇦 Morocco" }
-      }
+      "id": "lime",
+      "name": "Lime",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Brazil",
+        "Spain",
+        "South Africa",
+        "Vietnam",
+        "Mexico"
+      ],
+      "originEvidenceType": "Candidate origins; lemons/limes combined HS group",
+      "skinHandlingNote": "If using zest, wash the whole fruit.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S23",
+        "S10"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
     },
     {
-      id: "peppers",
-      name: "Sweet Peppers",
-      category: "everyday",
-      months: {
-        1: { status: "in-season", origin: "🇪🇸 Spain" },
-        2: { status: "in-season", origin: "🇪🇸 Spain" },
-        5: { status: "in-season", origin: "🇳🇱 Netherlands / 🇪🇸 Spain" },
-        6: { status: "peak", origin: "🇳🇱 Netherlands / 🇬🇧 UK" },
-        7: { status: "peak", origin: "🇳🇱 Netherlands / 🇬🇧 UK" },
-        8: { status: "peak", origin: "🇳🇱 Netherlands / 🇬🇧 UK" },
-        9: { status: "in-season", origin: "🇪🇸 Spain / 🇳🇱 Netherlands" },
-        12: { status: "in-season", origin: "🇪🇸 Spain" }
-      }
+      "id": "loganberry",
+      "name": "Loganberry",
+      "category": "uk",
+      "months": {
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
     },
     {
-      id: "sweet-potatoes",
-      name: "Sweet Potatoes",
-      category: "everyday",
-      months: {
-        1: { status: "in-season", origin: "🇺🇸 USA / 🇪🇸 Spain" },
-        2: { status: "in-season", origin: "🇺🇸 USA / 🇪🇸 Spain" },
-        3: { status: "in-season", origin: "🇺🇸 USA / 🇪🇬 Egypt" },
-        4: { status: "in-season", origin: "🇺🇸 USA" },
-        5: { status: "in-season", origin: "🇺🇸 USA" },
-        6: { status: "in-season", origin: "🇺🇸 USA" },
-        7: { status: "in-season", origin: "🇪🇬 Egypt / 🇺🇸 USA" },
-        8: { status: "peak", origin: "🇪🇬 Egypt" },
-        9: { status: "peak", origin: "🇪🇬 Egypt / 🇪🇸 Spain" },
-        10: { status: "peak", origin: "🇪🇸 Spain / 🇺🇸 USA" },
-        11: { status: "peak", origin: "🇺🇸 USA / 🇪🇸 Spain" },
-        12: { status: "peak", origin: "🇺🇸 USA / 🇪🇸 Spain" }
-      }
+      "id": "mandarin-clementine",
+      "name": "Mandarin / clementine",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Spain",
+        "South Africa",
+        "Morocco",
+        "Egypt",
+        "Italy"
+      ],
+      "originEvidenceType": "Candidate origins; product-specific UK import ranking not extracted",
+      "skinHandlingNote": "Peel normally discarded; wash if using zest.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S34",
+        "S35",
+        "S10"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "mango",
+      "name": "Mango",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "high",
+      "organicEvidence": "High – PAN UK 2026 Dirty Dozen",
+      "panMultipleResiduePercent": 50,
+      "hseSamplesTested": 104,
+      "hseMultipleResidueSamples": 52,
+      "hseAboveMrlSamples": 1,
+      "hseMultipleResiduePercent": 50.0,
+      "commonUkImportOrigins": [
+        "Brazil",
+        "Peru",
+        "Pakistan",
+        "India",
+        "Côte d’Ivoire"
+      ],
+      "originEvidenceType": "2025 HSE sample and candidate origins; no UK WITS extract in this release",
+      "skinHandlingNote": "Skin generally discarded; residue priority is based on PAN monitoring, not peel alone.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S07",
+        "S05"
+      ],
+      "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate. No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "melon",
+      "name": "Melon",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Spain",
+        "Brazil",
+        "Costa Rica",
+        "Morocco",
+        "Honduras"
+      ],
+      "originEvidenceType": "2025 UK import partners (melon/watermelon combined)",
+      "skinHandlingNote": "Outer rind generally discarded; no claim of zero residues.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S27",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "nectarine",
+      "name": "Nectarine",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "high",
+      "organicEvidence": "High – PAN UK 2026 peach/nectarine group",
+      "panMultipleResiduePercent": 68,
+      "hseSamplesTested": 96,
+      "hseMultipleResidueSamples": 65,
+      "hseAboveMrlSamples": 2,
+      "hseMultipleResiduePercent": 67.7,
+      "commonUkImportOrigins": [
+        "Spain",
+        "Italy",
+        "Greece",
+        "South Africa"
+      ],
+      "originEvidenceType": "Candidate origins; PAN/HSE survey grouped with peaches",
+      "skinHandlingNote": "Usually eaten with skin; high PAN group priority.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S07",
+        "S05"
+      ],
+      "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate. No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Spain",
+        "South Africa",
+        "Egypt",
+        "Italy",
+        "Ireland"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Peel normally discarded for segments; wash before zesting or using peel.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S15",
+        "S34",
+        "S35"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "papaya",
+      "name": "Papaya",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Brazil",
+        "Belize",
+        "Ghana",
+        "Côte d’Ivoire"
+      ],
+      "originEvidenceType": "Candidate origins; no dedicated 2025 trade extraction",
+      "skinHandlingNote": "Outer skin normally discarded; not a pesticide-free guarantee.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "passion-fruit",
+      "name": "Passion fruit",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Colombia",
+        "Peru",
+        "Kenya",
+        "South Africa"
+      ],
+      "originEvidenceType": "Candidate origins; no dedicated 2025 trade extraction",
+      "skinHandlingNote": "Outer rind discarded; no residue-free inference.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "peach",
+      "name": "Peach",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "high",
+      "organicEvidence": "High – PAN UK 2026 peach/nectarine group",
+      "panMultipleResiduePercent": 68,
+      "hseSamplesTested": 96,
+      "hseMultipleResidueSamples": 65,
+      "hseAboveMrlSamples": 2,
+      "hseMultipleResiduePercent": 67.7,
+      "commonUkImportOrigins": [
+        "Spain",
+        "Italy",
+        "Greece",
+        "South Africa"
+      ],
+      "originEvidenceType": "Candidate origins; PAN/HSE survey grouped with nectarines",
+      "skinHandlingNote": "Usually eaten with skin; high PAN group priority.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S07",
+        "S05"
+      ],
+      "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate. No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "pear",
+      "name": "Pear",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Netherlands",
+        "Belgium",
+        "South Africa",
+        "Portugal",
+        "Spain"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S20"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "pears",
+      "name": "Pears",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Netherlands",
+        "Belgium",
+        "South Africa",
+        "Portugal",
+        "Spain"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Usually eaten with skin; wash. UK stored apples/pears may be seasonally available after harvest.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S20",
+        "S01"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "pineapple",
+      "name": "Pineapple",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Costa Rica",
+        "Ghana",
+        "Benin",
+        "Ecuador",
+        "Côte d’Ivoire"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Tough outer skin discarded; this does not establish absence of production residues.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S25",
+        "S08"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "plum",
+      "name": "Plum",
+      "category": "uk",
+      "months": {
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "high",
+      "organicEvidence": "High – PAN UK 2026 Dirty Dozen",
+      "panMultipleResiduePercent": 51,
+      "hseSamplesTested": 61,
+      "hseMultipleResidueSamples": 31,
+      "hseAboveMrlSamples": 0,
+      "hseMultipleResiduePercent": 50.8,
+      "commonUkImportOrigins": [
+        "Spain",
+        "South Africa",
+        "Chile",
+        "Italy"
+      ],
+      "originEvidenceType": "PAN/HSE residue monitoring; no 2025 trade-origin line extracted",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S05",
+        "S07"
+      ],
+      "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate."
+    },
+    {
+      "id": "pomegranate",
+      "name": "Pomegranate",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Spain",
+        "Turkey",
+        "Peru",
+        "Israel",
+        "Egypt"
+      ],
+      "originEvidenceType": "Candidate origins; no dedicated 2025 trade extraction",
+      "skinHandlingNote": "Outer rind not normally eaten; seeds are eaten.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "quince",
+      "name": "Quince",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Turkey",
+        "Spain",
+        "Portugal",
+        "Iran"
+      ],
+      "originEvidenceType": "Candidate origins; no dedicated 2025 trade extraction",
+      "skinHandlingNote": "Usually cooked; wash and peel as recipe requires.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "raspberry",
+      "name": "Raspberry",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Morocco",
+        "Spain",
+        "Portugal",
+        "South Africa",
+        "Mexico"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking; HS group includes related berries)",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S24",
+        "S39"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "redcurrant",
+      "name": "Redcurrant",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "rhubarb",
+      "name": "Rhubarb",
+      "category": "uk",
+      "months": {
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "strawberry",
+      "name": "Strawberry",
+      "category": "uk",
+      "months": {
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "high",
+      "organicEvidence": "High – PAN UK 2026 Dirty Dozen",
+      "panMultipleResiduePercent": 90,
+      "hseSamplesTested": 121,
+      "hseMultipleResidueSamples": 109,
+      "hseAboveMrlSamples": 6,
+      "hseMultipleResiduePercent": 90.1,
+      "commonUkImportOrigins": [
+        "Spain",
+        "Netherlands",
+        "Egypt",
+        "Morocco",
+        "Belgium"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S05",
+        "S07",
+        "S14"
+      ],
+      "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate."
+    },
+    {
+      "id": "tayberry",
+      "name": "Tayberry",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; outside that window compare the labelled origin and growing season.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "watermelon",
+      "name": "Watermelon",
+      "category": "exotic",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Spain",
+        "Brazil",
+        "Costa Rica",
+        "Morocco",
+        "Honduras"
+      ],
+      "originEvidenceType": "2025 UK import partners (melon/watermelon combined)",
+      "skinHandlingNote": "Outer rind generally discarded; no claim of zero residues.",
+      "buyingDirection": "Use the origin label and compare the growing season. Trade volumes identify common supply, not 'best' quality or sustainability.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S27",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "morel-mushrooms",
+      "name": "Morel mushrooms",
+      "category": "uk",
+      "months": {
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "mushroom",
+      "name": "Mushroom",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "wild-mushrooms",
+      "name": "Wild mushrooms",
+      "category": "uk",
+      "months": {
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "basil",
+      "name": "Basil",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "UK",
+        "Israel",
+        "Kenya",
+        "Italy",
+        "Spain"
+      ],
+      "originEvidenceType": "Candidate origins; protected production likely varies",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "coriander-leaf",
+      "name": "Coriander leaf",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "UK",
+        "Spain",
+        "Netherlands",
+        "Kenya",
+        "India"
+      ],
+      "originEvidenceType": "Candidate origins; no dedicated trade line extracted",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "dill",
+      "name": "Dill",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "UK",
+        "Netherlands",
+        "Spain",
+        "Israel"
+      ],
+      "originEvidenceType": "Candidate origins; no dedicated trade line extracted",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "mint",
+      "name": "Mint",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "UK",
+        "Netherlands",
+        "Spain",
+        "Egypt",
+        "Kenya"
+      ],
+      "originEvidenceType": "Candidate origins; no dedicated trade line extracted",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "parsley",
+      "name": "Parsley",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "UK",
+        "Italy",
+        "Spain",
+        "Netherlands",
+        "Israel"
+      ],
+      "originEvidenceType": "Candidate origins; no dedicated trade line extracted",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "baby-spinach",
+      "name": "Baby spinach",
+      "category": "uk",
+      "months": {
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not separately ranked",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Use the named base crop as the seasonal guide where applicable.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S05",
+        "S07"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "chestnut",
+      "name": "Chestnut",
+      "category": "uk",
+      "months": {
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "cassava",
+      "name": "Cassava",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Costa Rica",
+        "Ghana",
+        "Nigeria",
+        "Thailand",
+        "Vietnam"
+      ],
+      "originEvidenceType": "Candidate origins; no fresh commodity UK trade extract",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "taro",
+      "name": "Taro",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Ghana",
+        "Nigeria",
+        "Fiji",
+        "China",
+        "Caribbean"
+      ],
+      "originEvidenceType": "Candidate origins; no fresh commodity UK trade extract",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "yam",
+      "name": "Yam",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Ghana",
+        "Nigeria",
+        "Jamaica",
+        "Costa Rica"
+      ],
+      "originEvidenceType": "Candidate origins; no fresh commodity UK trade extract",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "pre-packed-salad-baby-leaf",
+      "name": "Pre-packed salad / baby leaf",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "high",
+      "organicEvidence": "High – PAN UK 2026 Dirty Dozen",
+      "panMultipleResiduePercent": 78,
+      "hseSamplesTested": 72,
+      "hseMultipleResidueSamples": 56,
+      "hseAboveMrlSamples": 9,
+      "hseMultipleResiduePercent": 77.8,
+      "commonUkImportOrigins": [
+        "UK",
+        "Spain",
+        "Italy",
+        "Netherlands"
+      ],
+      "originEvidenceType": "PAN UK category; HSE sampled salad bags",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Medium",
+      "sourceIds": [
+        "S07",
+        "S05"
+      ],
+      "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate. No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "coriander-seed",
+      "name": "Coriander seed",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Outside fresh fruit/veg pesticide prioritisation",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "India",
+        "Morocco",
+        "Bulgaria",
+        "Russia"
+      ],
+      "originEvidenceType": "Not in fresh produce origin table",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S06"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "asparagus",
+      "name": "Asparagus",
+      "category": "uk",
+      "months": {
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": 60,
+      "hseMultipleResidueSamples": 0,
+      "hseAboveMrlSamples": 0,
+      "hseMultipleResiduePercent": 0,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S05",
+        "S07"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "aubergine",
+      "name": "Aubergine",
+      "category": "uk",
+      "months": {
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "beetroot",
+      "name": "Beetroot",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "bitter-gourd",
+      "name": "Bitter gourd",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "India",
+        "Pakistan",
+        "Bangladesh",
+        "Kenya"
+      ],
+      "originEvidenceType": "Candidate origins; no fresh commodity UK trade extract",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "bottle-gourd",
+      "name": "Bottle gourd",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "India",
+        "Pakistan",
+        "Bangladesh",
+        "Kenya"
+      ],
+      "originEvidenceType": "Candidate origins; no fresh commodity UK trade extract",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "broad-bean",
+      "name": "Broad bean",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "broccoli",
+      "name": "Broccoli",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Spain",
+        "Kenya",
+        "Netherlands",
+        "France",
+        "Portugal"
+      ],
+      "originEvidenceType": "2025 UK cauliflower/headed broccoli combined HS group",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S05",
+        "S07",
+        "S26"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "brussels-sprouts",
+      "name": "Brussels sprouts",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "UK",
+        "Netherlands",
+        "Spain",
+        "Portugal"
+      ],
+      "originEvidenceType": "UK calendar; indicative imported origins not separately ranked",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "butternut-squash",
+      "name": "Butternut squash",
+      "category": "uk",
+      "months": {
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "cabbage",
+      "name": "Cabbage",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "high",
+      "organicEvidence": "High – PAN UK 2026 Dirty Dozen",
+      "panMultipleResiduePercent": 36,
+      "hseSamplesTested": 96,
+      "hseMultipleResidueSamples": 35,
+      "hseAboveMrlSamples": 0,
+      "hseMultipleResiduePercent": 36.5,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S05",
+        "S07",
+        "S29"
+      ],
+      "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate."
+    },
+    {
+      "id": "carrot",
+      "name": "Carrot",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Spain",
+        "Italy",
+        "Netherlands",
+        "France",
+        "Ireland"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S19"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "carrot-storage",
+      "name": "Carrot (storage)",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not separately ranked",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Use the named base crop as the seasonal guide where applicable.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "cauliflower",
+      "name": "Cauliflower",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Spain",
+        "Kenya",
+        "Netherlands",
+        "France",
+        "Portugal"
+      ],
+      "originEvidenceType": "2025 UK cauliflower/headed broccoli combined HS group",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S05",
+        "S07",
+        "S26"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "celeriac",
+      "name": "Celeriac",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "celery",
+      "name": "Celery",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – HSE found multiple residues in samples; not a PAN priority ranking",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": 36,
+      "hseMultipleResidueSamples": 10,
+      "hseAboveMrlSamples": 0,
+      "hseMultipleResiduePercent": 27.8,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S05",
+        "S07"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "chicory",
+      "name": "Chicory",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "chilli",
+      "name": "Chilli",
+      "category": "uk",
+      "months": {
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "chinese-leaf-napa-cabbage",
+      "name": "Chinese leaf / napa cabbage",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "UK",
+        "Netherlands",
+        "Spain",
+        "Portugal",
+        "China"
+      ],
+      "originEvidenceType": "Indicative candidate origins; confirm label",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "courgette",
+      "name": "Courgette",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "cucumber",
+      "name": "Cucumber",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Spain",
+        "Netherlands",
+        "Morocco",
+        "Poland",
+        "Greece"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S21"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "elderflower",
+      "name": "Elderflower",
+      "category": "uk",
+      "months": {
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; check field/protected/storage method.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "fennel",
+      "name": "Fennel",
+      "category": "uk",
+      "months": {
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "french-bean",
+      "name": "French bean",
+      "category": "uk",
+      "months": {
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate."
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic",
+      "category": "uk",
+      "months": {
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Spain",
+        "China",
+        "France",
+        "Germany",
+        "Netherlands"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S22"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "globe-artichoke",
+      "name": "Globe artichoke",
+      "category": "uk",
+      "months": {
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "green-beans",
+      "name": "Green beans",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "high",
+      "organicEvidence": "High – PAN UK 2026 Dirty Dozen",
+      "panMultipleResiduePercent": 36,
+      "hseSamplesTested": 96,
+      "hseMultipleResidueSamples": 35,
+      "hseAboveMrlSamples": 17,
+      "hseMultipleResiduePercent": 36.5,
+      "commonUkImportOrigins": [
+        "Morocco",
+        "Spain",
+        "Kenya",
+        "Egypt",
+        "Guatemala"
+      ],
+      "originEvidenceType": "Indicative origins; PAN UK list category",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Medium",
+      "sourceIds": [
+        "S07",
+        "S05",
+        "S10"
+      ],
+      "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate. No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "green-chilli",
+      "name": "Green chilli",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "India",
+        "Pakistan",
+        "Bangladesh",
+        "Kenya",
+        "Spain",
+        "Netherlands"
+      ],
+      "originEvidenceType": "Candidate origins; peppers/chillies grouped in HS data",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S30",
+        "S10"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "jerusalem-artichoke",
+      "name": "Jerusalem artichoke",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "kale",
+      "name": "Kale",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "kohlrabi",
+      "name": "Kohlrabi",
+      "category": "uk",
+      "months": {
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "leek",
+      "name": "Leek",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "UK",
+        "Netherlands",
+        "Belgium",
+        "France"
+      ],
+      "originEvidenceType": "UK calendar; indicative imported origins not separately ranked",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "lettuce",
+      "name": "Lettuce",
+      "category": "uk",
+      "months": {
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "high",
+      "organicEvidence": "High – PAN UK 2026 Dirty Dozen",
+      "panMultipleResiduePercent": 49,
+      "hseSamplesTested": 72,
+      "hseMultipleResidueSamples": 35,
+      "hseAboveMrlSamples": 2,
+      "hseMultipleResiduePercent": 48.6,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S05",
+        "S07",
+        "S28"
+      ],
+      "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate."
+    },
+    {
+      "id": "mangetout",
+      "name": "Mangetout",
+      "category": "uk",
+      "months": {
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "marrow",
+      "name": "Marrow",
+      "category": "uk",
+      "months": {
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "new-potatoes",
+      "name": "New potatoes",
+      "category": "uk",
+      "months": {
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "okra",
+      "name": "Okra",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Kenya",
+        "India",
+        "Pakistan",
+        "Bangladesh",
+        "Ghana",
+        "Egypt"
+      ],
+      "originEvidenceType": "Indicative candidate origins; no trade rank extracted",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "onion",
+      "name": "Onion",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Netherlands",
+        "Spain",
+        "Egypt",
+        "Poland",
+        "France"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S18"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "pak-choi",
+      "name": "Pak choi",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "UK",
+        "Netherlands",
+        "Spain",
+        "Portugal",
+        "Kenya",
+        "Thailand"
+      ],
+      "originEvidenceType": "Indicative candidate origins; confirm label",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "parsnip",
+      "name": "Parsnip",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "pea",
+      "name": "Pea",
+      "category": "uk",
+      "months": {
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "pepper",
+      "name": "Pepper",
+      "category": "uk",
+      "months": {
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Netherlands",
+        "Spain",
+        "Morocco",
+        "Turkey",
+        "Belgium"
+      ],
+      "originEvidenceType": "2025 UK capsicum/pimenta group (trade value ranking)",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S30"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "potato",
+      "name": "Potato",
+      "category": "uk",
+      "months": {
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; check field/protected/storage method.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S32"
+      ],
+      "evidenceNote": "Potato import HS ranking covers code 070190 only, not the complete potato trade."
+    },
+    {
+      "id": "pumpkin",
+      "name": "Pumpkin",
+      "category": "uk",
+      "months": {
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "purple-sprouting-broccoli",
+      "name": "Purple sprouting broccoli",
+      "category": "uk",
+      "months": {
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "radish",
+      "name": "Radish",
+      "category": "uk",
+      "months": {
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "red-cabbage",
+      "name": "Red cabbage",
+      "category": "uk",
+      "months": {
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season; check field/protected/storage method.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "red-onion",
+      "name": "Red onion",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not separately ranked",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Use the named base crop as the seasonal guide where applicable.",
+      "evidenceConfidence": "Medium",
+      "sourceIds": [
+        "S03"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "rocket",
+      "name": "Rocket",
+      "category": "uk",
+      "months": {
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "runner-bean",
+      "name": "Runner bean",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "samphire",
+      "name": "Samphire",
+      "category": "uk",
+      "months": {
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "savoy-cabbage",
+      "name": "Savoy cabbage",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not separately ranked",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Use the named base crop as the seasonal guide where applicable.",
+      "evidenceConfidence": "Medium",
+      "sourceIds": [
+        "S01"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "shallot",
+      "name": "Shallot",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not separately ranked",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Use the named base crop as the seasonal guide where applicable.",
+      "evidenceConfidence": "Medium",
+      "sourceIds": [
+        "S03"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "sorrel",
+      "name": "Sorrel",
+      "category": "uk",
+      "months": {
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "spinach",
+      "name": "Spinach",
+      "category": "uk",
+      "months": {
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "high",
+      "organicEvidence": "High – PAN UK 2026 Dirty Dozen",
+      "panMultipleResiduePercent": 69,
+      "hseSamplesTested": 99,
+      "hseMultipleResidueSamples": 68,
+      "hseAboveMrlSamples": 11,
+      "hseMultipleResiduePercent": 68.7,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S05",
+        "S07"
+      ],
+      "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate."
+    },
+    {
+      "id": "spring-greens",
+      "name": "Spring greens",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "spring-onion",
+      "name": "Spring onion",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "squash",
+      "name": "Squash",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "summer-squash",
+      "name": "Summer squash",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "swede",
+      "name": "Swede",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "sweet-potato",
+      "name": "Sweet potato",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Egypt",
+        "United States",
+        "China",
+        "South Africa",
+        "Spain"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S33",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "sweetcorn",
+      "name": "Sweetcorn",
+      "category": "uk",
+      "months": {
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "swiss-chard",
+      "name": "Swiss chard",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "tomato",
+      "name": "Tomato",
+      "category": "uk",
+      "months": {
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "high",
+      "organicEvidence": "High – PAN UK 2026 Dirty Dozen",
+      "panMultipleResiduePercent": 54,
+      "hseSamplesTested": 78,
+      "hseMultipleResidueSamples": 42,
+      "hseAboveMrlSamples": 3,
+      "hseMultipleResiduePercent": 53.8,
+      "commonUkImportOrigins": [
+        "Netherlands",
+        "Morocco",
+        "Spain",
+        "Belgium",
+        "Italy"
+      ],
+      "originEvidenceType": "2025 UK import partners (trade value ranking)",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S05",
+        "S07",
+        "S11"
+      ],
+      "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate."
+    },
+    {
+      "id": "turnip",
+      "name": "Turnip",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "watercress",
+      "name": "Watercress",
+      "category": "uk",
+      "months": {
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "white-cabbage",
+      "name": "White cabbage",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not separately ranked",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Use the named base crop as the seasonal guide where applicable.",
+      "evidenceConfidence": "Medium",
+      "sourceIds": [
+        "S01"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "white-potato",
+      "name": "White potato",
+      "category": "uk",
+      "months": {
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not separately ranked",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Use the named base crop as the seasonal guide where applicable.",
+      "evidenceConfidence": "Medium",
+      "sourceIds": [
+        "S03"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "winter-squash",
+      "name": "Winter squash",
+      "category": "uk",
+      "months": {
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — seasonal availability; check label and production method"
+        }
+      },
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no current product-specific PAN priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "No origin ranking extracted in this release"
+      ],
+      "originEvidenceType": "Not product-specific in this release",
+      "skinHandlingNote": "Wash under running water before preparation; follow normal food-hygiene practice.",
+      "buyingDirection": "Prefer UK-grown during its listed UK season, checking whether the crop is field-grown, protected or stored.",
+      "evidenceConfidence": "High",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "evidenceNote": null
+    },
+    {
+      "id": "ginger",
+      "name": "Ginger",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "China",
+        "Peru",
+        "Brazil",
+        "Thailand",
+        "India"
+      ],
+      "originEvidenceType": "Candidate origins; no trade rank extracted",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "turmeric",
+      "name": "Turmeric",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "India",
+        "Bangladesh",
+        "Myanmar",
+        "Peru"
+      ],
+      "originEvidenceType": "Candidate origins; no trade rank extracted",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S10",
+        "S04"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "plantain",
+      "name": "Plantain",
+      "category": "everyday",
+      "months": {},
+      "organicPriority": "unranked",
+      "organicEvidence": "Unranked – no product-specific current priority",
+      "panMultipleResiduePercent": null,
+      "hseSamplesTested": null,
+      "hseMultipleResidueSamples": null,
+      "hseAboveMrlSamples": null,
+      "hseMultipleResiduePercent": null,
+      "commonUkImportOrigins": [
+        "Colombia",
+        "Ghana",
+        "Ecuador",
+        "Dominican Republic",
+        "Uganda"
+      ],
+      "originEvidenceType": "Candidate origins; banana HS trade group may include plantains",
+      "skinHandlingNote": "Wash thoroughly under running water; remove damaged outer leaves where appropriate.",
+      "buyingDirection": "Check origin and freshness. Candidate origin list is indicative unless an official 2025 UK trade line is cited.",
+      "evidenceConfidence": "Low",
+      "sourceIds": [
+        "S13",
+        "S10"
+      ],
+      "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar."
+    },
+    {
+      "id": "forced-rhubarb",
+      "name": "Forced Rhubarb",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "peak",
+          "origin": "🇬🇧 Yorkshire Triangle"
+        },
+        "2": {
+          "status": "peak",
+          "origin": "🇬🇧 Yorkshire Triangle"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇬🇧 Yorkshire / UK"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied seasonal lead; verify against current supply chain",
+      "evidenceConfidence": "Medium"
+    },
+    {
+      "id": "parsnips",
+      "name": "Parsnips",
+      "category": "uk",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — stored winter crop"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK — stored winter crop"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied seasonal lead; verify against current supply chain",
+      "evidenceConfidence": "Medium"
+    },
+    {
+      "id": "asparagus",
+      "name": "British Asparagus",
+      "category": "uk",
+      "months": {
+        "4": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied seasonal lead; verify against current supply chain",
+      "evidenceConfidence": "Medium"
+    },
+    {
+      "id": "strawberries",
+      "name": "Strawberries",
+      "category": "uk",
+      "months": {
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        }
+      },
+      "organicPriority": "high",
+      "originEvidenceType": "User-supplied seasonal lead; verify against current supply chain",
+      "evidenceConfidence": "Medium"
+    },
+    {
+      "id": "raspberries",
+      "name": "Raspberries",
+      "category": "uk",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied seasonal lead; verify against current supply chain",
+      "evidenceConfidence": "Medium"
+    },
+    {
+      "id": "mangoes",
+      "name": "Mangoes",
+      "category": "exotic",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇵🇪 Peru",
+          "verification": "draft-origin-lead"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇵🇪 Peru",
+          "verification": "draft-origin-lead"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇵🇪 Peru / 🇧🇷 Brazil",
+          "verification": "draft-origin-lead"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇮🇳 India",
+          "verification": "draft-origin-lead"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇮🇳 India",
+          "verification": "draft-origin-lead"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇵🇰 Pakistan",
+          "verification": "draft-origin-lead"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇵🇰 Pakistan",
+          "verification": "draft-origin-lead"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇲🇽 Mexico / 🇧🇷 Brazil",
+          "verification": "draft-origin-lead"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇧🇷 Brazil",
+          "verification": "draft-origin-lead"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇧🇷 Brazil / 🇵🇪 Peru",
+          "verification": "draft-origin-lead"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇵🇪 Peru",
+          "verification": "draft-origin-lead"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied origin lead; not independently verified month-by-month",
+      "evidenceConfidence": "Low",
+      "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them."
+    },
+    {
+      "id": "lychees",
+      "name": "Lychees",
+      "category": "exotic",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇿🇦 South Africa / 🇲🇬 Madagascar",
+          "verification": "draft-origin-lead"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇿🇦 South Africa",
+          "verification": "draft-origin-lead"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇨🇳 China / 🇹🇭 Thailand",
+          "verification": "draft-origin-lead"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇿🇦 South Africa / 🇲🇬 Madagascar",
+          "verification": "draft-origin-lead"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied origin lead; not independently verified month-by-month",
+      "evidenceConfidence": "Low",
+      "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them."
+    },
+    {
+      "id": "pomegranates",
+      "name": "Pomegranates",
+      "category": "exotic",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇹🇷 Turkey",
+          "verification": "draft-origin-lead"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇹🇷 Turkey / 🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇹🇷 Turkey / 🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇹🇷 Turkey",
+          "verification": "draft-origin-lead"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied origin lead; not independently verified month-by-month",
+      "evidenceConfidence": "Low",
+      "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them."
+    },
+    {
+      "id": "passionfruit",
+      "name": "Passionfruit",
+      "category": "exotic",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇨🇴 Colombia / 🇿🇦 South Africa",
+          "verification": "draft-origin-lead"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇿🇦 South Africa / 🇰🇪 Kenya",
+          "verification": "draft-origin-lead"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇿🇦 South Africa / 🇰🇪 Kenya",
+          "verification": "draft-origin-lead"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇨🇴 Colombia / 🇻🇳 Vietnam",
+          "verification": "draft-origin-lead"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇨🇴 Colombia / 🇻🇳 Vietnam",
+          "verification": "draft-origin-lead"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇨🇴 Colombia / 🇿🇦 South Africa",
+          "verification": "draft-origin-lead"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied origin lead; not independently verified month-by-month",
+      "evidenceConfidence": "Low",
+      "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them."
+    },
+    {
+      "id": "blood-oranges",
+      "name": "Blood Oranges",
+      "category": "citrus",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇮🇹 Sicily",
+          "verification": "draft-origin-lead"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇮🇹 Sicily",
+          "verification": "draft-origin-lead"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇮🇹 Sicily",
+          "verification": "draft-origin-lead"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇮🇹 Sicily",
+          "verification": "draft-origin-lead"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied origin lead; not independently verified month-by-month",
+      "evidenceConfidence": "Low",
+      "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them."
+    },
+    {
+      "id": "clementines",
+      "name": "Clementines & Easy Peelers",
+      "category": "citrus",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇲🇦 Morocco",
+          "verification": "draft-origin-lead"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied origin lead; not independently verified month-by-month",
+      "evidenceConfidence": "Low",
+      "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them."
+    },
+    {
+      "id": "peaches-nectarines",
+      "name": "Peaches & Nectarines",
+      "category": "fruit",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇮🇹 Italy",
+          "verification": "draft-origin-lead"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇮🇹 Italy",
+          "verification": "draft-origin-lead"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied origin lead; not independently verified month-by-month",
+      "evidenceConfidence": "Low",
+      "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them."
+    },
+    {
+      "id": "cherries",
+      "name": "Cherries",
+      "category": "fruit",
+      "months": {
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK / 🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK",
+          "verification": "draft-origin-lead"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇨🇱 Chile",
+          "verification": "draft-origin-lead"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied origin lead; not independently verified month-by-month",
+      "evidenceConfidence": "Low",
+      "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them."
+    },
+    {
+      "id": "avocados",
+      "name": "Hass Avocados",
+      "category": "exotic",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇮🇱 Israel",
+          "verification": "draft-origin-lead"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇲🇦 Morocco",
+          "verification": "draft-origin-lead"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇲🇦 Morocco",
+          "verification": "draft-origin-lead"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇵🇪 Peru",
+          "verification": "draft-origin-lead"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇵🇪 Peru / 🇿🇦 South Africa",
+          "verification": "draft-origin-lead"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇵🇪 Peru / 🇿🇦 South Africa",
+          "verification": "draft-origin-lead"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇵🇪 Peru / 🇿🇦 South Africa",
+          "verification": "draft-origin-lead"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇵🇪 Peru / 🇿🇦 South Africa",
+          "verification": "draft-origin-lead"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇨🇱 Chile / 🇨🇴 Colombia",
+          "verification": "draft-origin-lead"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇨🇱 Chile / 🇲🇽 Mexico",
+          "verification": "draft-origin-lead"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇨🇱 Chile",
+          "verification": "draft-origin-lead"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇮🇱 Israel",
+          "verification": "draft-origin-lead"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied origin lead; not independently verified month-by-month",
+      "evidenceConfidence": "Low",
+      "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them."
+    },
+    {
+      "id": "vine-tomatoes",
+      "name": "Vine Tomatoes",
+      "category": "everyday",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇲🇦 Morocco",
+          "verification": "draft-origin-lead"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇲🇦 Morocco",
+          "verification": "draft-origin-lead"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇳🇱 Netherlands / 🇬🇧 UK",
+          "verification": "draft-origin-lead"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK",
+          "verification": "draft-origin-lead"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK",
+          "verification": "draft-origin-lead"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK",
+          "verification": "draft-origin-lead"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK",
+          "verification": "draft-origin-lead"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK",
+          "verification": "draft-origin-lead"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇬🇧 UK / 🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇲🇦 Morocco",
+          "verification": "draft-origin-lead"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇲🇦 Morocco",
+          "verification": "draft-origin-lead"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied origin lead; not independently verified month-by-month",
+      "evidenceConfidence": "Low",
+      "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them."
+    },
+    {
+      "id": "peppers",
+      "name": "Sweet Peppers",
+      "category": "everyday",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇳🇱 Netherlands / 🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇳🇱 Netherlands / 🇬🇧 UK",
+          "verification": "draft-origin-lead"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇳🇱 Netherlands / 🇬🇧 UK",
+          "verification": "draft-origin-lead"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇳🇱 Netherlands / 🇬🇧 UK",
+          "verification": "draft-origin-lead"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇳🇱 Netherlands",
+          "verification": "draft-origin-lead"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied origin lead; not independently verified month-by-month",
+      "evidenceConfidence": "Low",
+      "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them."
+    },
+    {
+      "id": "sweet-potatoes",
+      "name": "Sweet Potatoes",
+      "category": "everyday",
+      "months": {
+        "1": {
+          "status": "in-season",
+          "origin": "🇺🇸 USA / 🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "2": {
+          "status": "in-season",
+          "origin": "🇺🇸 USA / 🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "3": {
+          "status": "in-season",
+          "origin": "🇺🇸 USA / 🇪🇬 Egypt",
+          "verification": "draft-origin-lead"
+        },
+        "4": {
+          "status": "in-season",
+          "origin": "🇺🇸 USA",
+          "verification": "draft-origin-lead"
+        },
+        "5": {
+          "status": "in-season",
+          "origin": "🇺🇸 USA",
+          "verification": "draft-origin-lead"
+        },
+        "6": {
+          "status": "in-season",
+          "origin": "🇺🇸 USA",
+          "verification": "draft-origin-lead"
+        },
+        "7": {
+          "status": "in-season",
+          "origin": "🇪🇬 Egypt / 🇺🇸 USA",
+          "verification": "draft-origin-lead"
+        },
+        "8": {
+          "status": "in-season",
+          "origin": "🇪🇬 Egypt",
+          "verification": "draft-origin-lead"
+        },
+        "9": {
+          "status": "in-season",
+          "origin": "🇪🇬 Egypt / 🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "10": {
+          "status": "in-season",
+          "origin": "🇪🇸 Spain / 🇺🇸 USA",
+          "verification": "draft-origin-lead"
+        },
+        "11": {
+          "status": "in-season",
+          "origin": "🇺🇸 USA / 🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        },
+        "12": {
+          "status": "in-season",
+          "origin": "🇺🇸 USA / 🇪🇸 Spain",
+          "verification": "draft-origin-lead"
+        }
+      },
+      "organicPriority": "unranked",
+      "originEvidenceType": "User-supplied origin lead; not independently verified month-by-month",
+      "evidenceConfidence": "Low",
+      "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them."
     }
   ]
 };

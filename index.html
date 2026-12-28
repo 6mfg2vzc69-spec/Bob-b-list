@@ -1,116 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#FCF9F4" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Bob’s List" />
-  <meta name="description" content="The seasonal grocery companion that knows when the likely good stuff arrives." />
-
-  <title>Bob’s List — Seasonal Grocery Companion</title>
-
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
-  <link rel="stylesheet" href="./styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dcebd8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bob’s List">
+<meta name="description" content="A thoughtful UK seasonal produce and grocery buying guide.">
+<title>Bob’s List — Buy well, in season</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="app-header">
-      <div class="brand-row">
-        <div class="brand-mark" aria-hidden="true">🥭</div>
-        <div>
-          <h1 class="brand-title">Bob’s List</h1>
-          <p class="brand-subtitle">Likely peak UK &amp; global sourcing</p>
-        </div>
-      </div>
-
-      <div class="month-picker-wrap">
-        <label for="monthSelect" class="sr-only">Select Month</label>
-        <select id="monthSelect" class="month-select" aria-label="Choose month"></select>
-      </div>
-    </header>
-
-    <main class="main-content">
-      <section id="seasonScreen" class="screen active" aria-label="In Season Now">
-        <div class="filter-strip" id="filterStrip" role="group" aria-label="Produce filters">
-          <button class="filter-pill active" type="button" data-filter="all" aria-pressed="true">All In Season</button>
-          <button class="filter-pill" type="button" data-filter="peak" aria-pressed="false">🔥 Peak Only</button>
-          <button class="filter-pill" type="button" data-filter="uk" aria-pressed="false">🇬🇧 UK Harvest</button>
-          <button class="filter-pill" type="button" data-filter="exotic" aria-pressed="false">🥭 Exotic</button>
-          <button class="filter-pill" type="button" data-filter="citrus" aria-pressed="false">🍊 Citrus &amp; Med</button>
-          <button class="filter-pill" type="button" data-filter="everyday" aria-pressed="false">🥦 Everyday Veg</button>
-        </div>
-
-        <div class="season-meta">
-          <span id="seasonCount" class="count-label">0 items in season</span>
-          <button id="restoreHiddenBtn" class="text-btn hidden" type="button">Restore hidden</button>
-        </div>
-
-        <div id="produceGrid" class="produce-grid"></div>
-      </section>
-
-      <section id="listScreen" class="screen" aria-label="My Shopping List">
-        <form id="quickAddForm" class="quick-add-card" autocomplete="off">
-          <div class="quick-add-row">
-            <input
-              id="quickAddInput"
-              type="text"
-              placeholder="Add milk, sourdough, olive oil..."
-              aria-label="Add a custom grocery item"
-              required
-            />
-            <select id="quickAddAisle" aria-label="Choose aisle">
-              <option value="" selected>Auto</option>
-              <option value="Fresh Produce">Produce</option>
-              <option value="Chilled & Dairy">Chilled</option>
-              <option value="Bakery">Bakery</option>
-              <option value="Cupboard">Cupboard</option>
-              <option value="Other">Other</option>
-            </select>
-            <button type="submit" class="btn-add-primary">Add</button>
-          </div>
-        </form>
-
-        <div class="staples-bank">
-          <div class="bank-header">
-            <span class="bank-title">Weekly Staples</span>
-            <span class="bank-hint">Tap to add</span>
-          </div>
-          <div id="staplesChips" class="staples-chips"></div>
-        </div>
-
-        <div class="list-meta-bar">
-          <span id="listSummary" class="count-label">Your list is empty</span>
-          <button id="clearTickedBtn" class="btn-clear hidden" type="button">Clear ticked items</button>
-        </div>
-
-        <div id="listGroups" class="list-groups"></div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav" aria-label="Primary navigation">
-      <button class="nav-tab active" data-screen="seasonScreen" type="button" aria-current="page">
-        <span class="nav-icon" aria-hidden="true">🌿</span>
-        <span class="nav-label">In Season</span>
-      </button>
-      <button class="nav-tab" data-screen="listScreen" type="button">
-        <span class="nav-icon-wrap">
-          <span class="nav-icon" aria-hidden="true">🧺</span>
-          <span id="navBadge" class="nav-badge hidden">0</span>
-        </span>
-        <span class="nav-label">My List</span>
-      </button>
-    </nav>
+<div class="app-shell">
+<header class="app-header">
+  <a class="brand-row" href="#" aria-label="Bob’s List home" data-home>
+    <img class="brand-mark" src="./apple-touch-icon-180.png" alt="">
+    <span><strong class="brand-title">Bob’s List</strong><small class="brand-subtitle">Buy well. Eat seasonally.</small></span>
+  </a>
+  <div class="header-actions"><button class="source-shortcut" type="button" data-screen="sourcesScreen">Evidence</button><label class="month-control"><span class="sr-only">Choose month</span><select id="monthSelect" class="month-select"></select></label></div>
+</header>
+<main class="main-content">
+<section id="seasonScreen" class="screen active">
+  <div class="hero"><div><p class="eyebrow" id="seasonEyebrow">THE SEASONAL EDIT</p><h1 id="seasonHeading">What’s good this month?</h1><p id="seasonIntro">Seasonal UK produce, plus well-timed imports worth looking out for.</p></div><div class="hero-fruit" aria-hidden="true">🍊</div></div>
+  <div class="section-heading"><div><p class="eyebrow">EXPLORE THE PRODUCE</p><h2>In season</h2></div><div class="season-tools"><span id="seasonCount" class="count-label"></span><button id="restoreHiddenBtn" class="text-btn hidden" type="button">Restore hidden</button></div></div>
+  <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="produceSearch" type="search" placeholder="Search fruit, vegetables, herbs…" autocomplete="off"></label>
+  <div class="filter-strip" id="filterStrip" role="group" aria-label="Produce filters">
+    <button class="filter-pill active" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter-pill" data-filter="peak" aria-pressed="false">Peak now</button>
+    <button class="filter-pill" data-filter="uk" aria-pressed="false">UK season</button>
+    <button class="filter-pill" data-filter="fruit" aria-pressed="false">Fruit</button>
+    <button class="filter-pill" data-filter="vegetable" aria-pressed="false">Vegetables</button>
+    <button class="filter-pill" data-filter="organic" aria-pressed="false">Organic priority</button>
   </div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite">
-    <span id="toastText"></span>
-    <button id="toastUndoBtn" class="toast-undo hidden" type="button">Undo</button>
-  </div>
-
-  <script src="./data.js"></script>
-  <script src="./app.js"></script>
-</body>
-</html>
+  <div id="produceGrid" class="produce-grid"></div>
+</section>
+<section id="guideScreen" class="screen">
+  <div class="page-intro"><p class="eyebrow">THE MONTHLY BUYING GUIDE</p><h1>Shop with the season.</h1><p>Start with what is naturally being harvested, then compare origins and growing methods. Local is not automatically lower-impact if it is grown out of season in a heated greenhouse.</p></div>
+  <div class="guide-summary" id="guideSummary"></div>
+  <div class="section-heading"><div><p class="eyebrow">MONTH BY MONTH</p><h2>Seasonal calendar</h2></div></div>
+  <div class="month-grid" id="monthGrid"></div>
+  <div class="method-note"><strong>How to read this guide</strong><p>“Peak” and “in season” describe broad availability, not a guarantee of a particular retailer’s stock. Stored, protected and field-grown crops are not interchangeable. Origin leads require checking against the pack label.</p></div>
+</section>
+<section id="organicScreen" class="screen">
+  <div class="page-intro"><p class="eyebrow">ORGANIC BUYING PRIORITIES</p><h1>Where is organic worth prioritising?</h1><p>Use organic priorities as a way to allocate your budget, not as a safety verdict. Residue detection, legal limits and health risk are different measures.</p></div>
+  <div class="organic-key"><span class="priority-dot high"></span><div><b>Higher priority</b><small>Included in PAN UK’s 2026 multiple-residue priority list.</small></div></div>
+  <div class="organic-key"><span class="priority-dot moderate"></span><div><b>Not specifically ranked</b><small>Insufficient basis to call it low-residue or pesticide-free.</small></div></div>
+  <div class="organic-key"><span class="priority-dot unknown"></span><div><b>Evidence limited</b><small>Not enough product-specific monitoring to make a confident comparison.</small></div></div>
+  <div class="section-heading"><div><p class="eyebrow">PURCHASING PRIORITIES</p><h2>Organic shortlist</h2></div><span class="count-label" id="organicCount"></span></div>
+  <div class="organic-list" id="organicList"></div>
+  <div class="method-note"><strong>Important context</strong><p>Organic farming is not pesticide-free. Government maximum residue limit exceedances are not automatically evidence of harm. Organic also has wider soil, biodiversity and farming-system considerations that are not captured by residue statistics alone.</p></div>
+</section>
+<section id="originsScreen" class="screen">
+  <div class="page-intro"><p class="eyebrow">PROVENANCE & SOURCING</p><h1>Where is it coming from?</h1><p>Trade data tells us which countries supply the UK. It does not tell us which country has the best flavour, farming practices or environmental performance.</p></div>
+  <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="originSearch" type="search" placeholder="Find a produce item…" autocomplete="off"></label>
+  <div class="origin-explainer"><b>Three things to keep separate</b><p><span>1</span> Harvest season: when the crop is naturally available.</p><p><span>2</span> UK supply: countries recorded in import data.</p><p><span>3</span> Best choice: depends on region, production method, water, freight and quality evidence.</p></div>
+  <div id="originList" class="origin-list"></div>
+</section>
+<section id="listScreen" class="screen">
+  <div class="page-intro compact"><p class="eyebrow">YOUR WEEKLY SHOP</p><h1>My shopping list</h1><p>Add seasonal produce or your regular staples. Tick things off as you shop.</p></div>
+  <form id="quickAddForm" class="quick-add-card" autocomplete="off"><input id="quickAddInput" type="text" placeholder="Add milk, sourdough, olive oil…" aria-label="Add a grocery item" required><select id="quickAddAisle" aria-label="Choose aisle"><option value="">Auto aisle</option><option>Fresh Produce</option><option>Chilled & Dairy</option><option>Bakery</option><option>Cupboard</option><option>Other</option></select><button type="submit" class="btn-primary">Add</button></form>
+  <div class="staples-bank"><div class="section-heading"><div><p class="eyebrow">THE REGULARS</p><h2>Weekly staples</h2></div><small>Tap to add</small></div><div id="staplesChips" class="staples-chips"></div></div>
+  <div class="list-meta-bar"><span id="listSummary" class="count-label">Your list is empty</span><button id="clearTickedBtn" class="text-btn hidden">Clear ticked</button></div>
+  <div id="listGroups" class="list-groups"></div>
+</section>
+<section id="sourcesScreen" class="screen">
+  <div class="page-intro"><p class="eyebrow">TRANSPARENCY</p><h1>Evidence, not guesswork.</h1><p>Every recommendation has limits. These are the principal sources used in the current research dataset.</p></div>
+  <div class="source-status"><b>Research status: draft</b><p>Seasonal calendars and national trade data are useful baselines. They do not verify a live retailer’s supplier or the specific growing method of an individual pack.</p></div>
+  <div id="sourceList" class="source-list"></div>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Primary navigation">
+<button class="nav-tab active" data-screen="seasonScreen"><span>🍊</span><small>Season</small></button>
+<button class="nav-tab" data-screen="guideScreen"><span>🗓</span><small>Guide</small></button>
+<button class="nav-tab" data-screen="organicScreen"><span>🌱</span><small>Organic</small></button>
+<button class="nav-tab" data-screen="originsScreen"><span>🌍</span><small>Origins</small></button>
+<button class="nav-tab" data-screen="listScreen"><span class="nav-icon-wrap">🧺<i id="navBadge" class="nav-badge hidden">0</i></span><small>My list</small></button>
+</nav>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./data.js"></script><script src="./app.js"></script>
+</body></html>
