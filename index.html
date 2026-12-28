@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FCF9F4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bob’s List" />
+  <meta name="description" content="The seasonal grocery companion that knows when the likely good stuff arrives." />
+
+  <title>Bob’s List — Seasonal Grocery Companion</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">🥭</div>
+        <div>
+          <h1 class="brand-title">Bob’s List</h1>
+          <p class="brand-subtitle">Likely peak UK &amp; global sourcing</p>
+        </div>
+      </div>
+
+      <div class="month-picker-wrap">
+        <label for="monthSelect" class="sr-only">Select Month</label>
+        <select id="monthSelect" class="month-select" aria-label="Choose month"></select>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="seasonScreen" class="screen active" aria-label="In Season Now">
+        <div class="filter-strip" id="filterStrip" role="group" aria-label="Produce filters">
+          <button class="filter-pill active" type="button" data-filter="all" aria-pressed="true">All In Season</button>
+          <button class="filter-pill" type="button" data-filter="peak" aria-pressed="false">🔥 Peak Only</button>
+          <button class="filter-pill" type="button" data-filter="uk" aria-pressed="false">🇬🇧 UK Harvest</button>
+          <button class="filter-pill" type="button" data-filter="exotic" aria-pressed="false">🥭 Exotic</button>
+          <button class="filter-pill" type="button" data-filter="citrus" aria-pressed="false">🍊 Citrus &amp; Med</button>
+          <button class="filter-pill" type="button" data-filter="everyday" aria-pressed="false">🥦 Everyday Veg</button>
+        </div>
+
+        <div class="season-meta">
+          <span id="seasonCount" class="count-label">0 items in season</span>
+          <button id="restoreHiddenBtn" class="text-btn hidden" type="button">Restore hidden</button>
+        </div>
+
+        <div id="produceGrid" class="produce-grid"></div>
+      </section>
+
+      <section id="listScreen" class="screen" aria-label="My Shopping List">
+        <form id="quickAddForm" class="quick-add-card" autocomplete="off">
+          <div class="quick-add-row">
+            <input
+              id="quickAddInput"
+              type="text"
+              placeholder="Add milk, sourdough, olive oil..."
+              aria-label="Add a custom grocery item"
+              required
+            />
+            <select id="quickAddAisle" aria-label="Choose aisle">
+              <option value="" selected>Auto</option>
+              <option value="Fresh Produce">Produce</option>
+              <option value="Chilled & Dairy">Chilled</option>
+              <option value="Bakery">Bakery</option>
+              <option value="Cupboard">Cupboard</option>
+              <option value="Other">Other</option>
+            </select>
+            <button type="submit" class="btn-add-primary">Add</button>
+          </div>
+        </form>
+
+        <div class="staples-bank">
+          <div class="bank-header">
+            <span class="bank-title">Weekly Staples</span>
+            <span class="bank-hint">Tap to add</span>
+          </div>
+          <div id="staplesChips" class="staples-chips"></div>
+        </div>
+
+        <div class="list-meta-bar">
+          <span id="listSummary" class="count-label">Your list is empty</span>
+          <button id="clearTickedBtn" class="btn-clear hidden" type="button">Clear ticked items</button>
+        </div>
+
+        <div id="listGroups" class="list-groups"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-tab active" data-screen="seasonScreen" type="button" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">🌿</span>
+        <span class="nav-label">In Season</span>
+      </button>
+      <button class="nav-tab" data-screen="listScreen" type="button">
+        <span class="nav-icon-wrap">
+          <span class="nav-icon" aria-hidden="true">🧺</span>
+          <span id="navBadge" class="nav-badge hidden">0</span>
+        </span>
+        <span class="nav-label">My List</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndoBtn" class="toast-undo hidden" type="button">Undo</button>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
