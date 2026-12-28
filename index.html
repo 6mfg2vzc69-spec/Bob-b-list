@@ -61,9 +61,12 @@
 </section>
 <section id="listScreen" class="screen">
   <div class="page-intro compact"><p class="eyebrow">YOUR WEEKLY SHOP</p><h1>My shopping list</h1><p>Add seasonal produce or your regular staples. Tick things off as you shop.</p></div>
-  <form id="quickAddForm" class="quick-add-card" autocomplete="off"><input id="quickAddInput" type="text" placeholder="Add milk, sourdough, olive oil…" aria-label="Add a grocery item" required><select id="quickAddAisle" aria-label="Choose aisle"><option value="">Auto aisle</option><option>Fresh Produce</option><option>Chilled & Dairy</option><option>Bakery</option><option>Cupboard</option><option>Other</option></select><button type="submit" class="btn-primary">Add</button></form>
+  <form id="quickAddForm" class="quick-add-card" autocomplete="off">
+    <div class="autocomplete-wrap"><input id="quickAddInput" type="text" placeholder="Add milk, sourdough, olive oil…" aria-label="Add a grocery item" aria-autocomplete="list" aria-controls="suggestionList" aria-expanded="false" required><div id="suggestionList" class="suggestion-list" role="listbox" hidden></div></div>
+    <select id="quickAddAisle" aria-label="Choose aisle"><option value="">Auto aisle</option><option>Fresh Produce</option><option>Bakery</option><option>Chilled & Dairy</option><option>Meat & Fish</option><option>Freezer</option><option>Cupboard</option><option>Drinks</option><option>Household</option><option>Other</option></select><button type="submit" class="btn-primary">Add</button>
+  </form>
   <div class="staples-bank"><div class="section-heading"><div><p class="eyebrow">THE REGULARS</p><h2>Weekly staples</h2></div><small>Tap to add</small></div><div id="staplesChips" class="staples-chips"></div></div>
-  <div class="list-meta-bar"><span id="listSummary" class="count-label">Your list is empty</span><button id="clearTickedBtn" class="text-btn hidden">Clear ticked</button></div>
+  <div class="list-meta-bar"><span id="listSummary" class="count-label">Your list is empty</span><div class="list-tools"><select id="listViewMode" aria-label="Shopping list view"><option value="aisle">Aisle view</option><option value="flat">Flat list</option></select><button id="clearTickedBtn" class="text-btn hidden">Clear ticked</button></div></div>
   <div id="listGroups" class="list-groups"></div>
 </section>
 <section id="sourcesScreen" class="screen">

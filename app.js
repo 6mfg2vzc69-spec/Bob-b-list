@@ -4,13 +4,15 @@ const DATA=window.BOBS_DATA;
 const $=id=>document.getElementById(id);
 const monthNow=new Date().getMonth()+1;
 let viewedMonth=monthNow,filter="all",search="",originSearch="";
-const KEY="bobs_list_state_v3";
+const KEY="bobs_list_state_v4";
+const AISLE_ORDER=["Fresh Produce","Bakery","Chilled & Dairy","Meat & Fish","Freezer","Cupboard","Drinks","Household","Other"];
+const SUBCATEGORY_ORDER={"Fresh Produce":["Fruit","Berries","Salad","Vegetables","Potatoes & Roots","Herbs","Exotic Produce"],"Bakery":["Bread","Bakery & Cakes"],"Chilled & Dairy":["Milk & Cream","Yoghurt","Cheese","Eggs","Butter & Spreads","Chilled Foods"],"Meat & Fish":["Meat","Poultry","Fish & Seafood","Plant-based"],"Freezer":["Frozen Fruit & Vegetables","Frozen Meals","Frozen Desserts"],"Cupboard":["Rice & Grains","Pasta & Noodles","Tinned & Jarred","Oils & Condiments","Baking","Dried Fruit & Nuts","Snacks","Breakfast"],"Drinks":["Water","Juice","Tea & Coffee","Other Drinks"],"Household":["Cleaning","Laundry","Paper & Household","Personal Care"],"Other":["Uncategorised"]};
 const byId=new Map(DATA.produce.map(p=>[p.id,p]));
 let saved={items:[],hiddenIds:[],aisleMap:{}};
 try{
- saved=JSON.parse(localStorage.getItem(KEY)||"null")||JSON.parse(localStorage.getItem("bobs_list_state_v2")||"null")||JSON.parse(localStorage.getItem("bobs_list_state_v1")||"null")||saved;
+ saved=JSON.parse(localStorage.getItem(KEY)||"null")||JSON.parse(localStorage.getItem("bobs_list_state_v3")||"null")||JSON.parse(localStorage.getItem("bobs_list_state_v2")||"null")||JSON.parse(localStorage.getItem("bobs_list_state_v1")||"null")||saved;
 }catch{}
-const state={items:Array.isArray(saved.items)?saved.items:[],hiddenIds:Array.isArray(saved.hiddenIds)?saved.hiddenIds:[],aisleMap:saved.aisleMap||{}};
+const state={items:Array.isArray(saved.items)?saved.items:[],hiddenIds:Array.isArray(saved.hiddenIds)?saved.hiddenIds:[],aisleMap:saved.aisleMap||{},favourites:Array.isArray(saved.favourites)?saved.favourites:[],staples:Array.isArray(saved.staples)?saved.staples:[]};
 const norm=s=>(s||"").trim().toLowerCase();
 const monthName=n=>DATA.months[n-1];
 const isVeg=p=>!["fruit","exotic","citrus"].includes(p.category)&&!/(apple|pear|berry|berries|grape|mango|orange|lemon|lime|banana|melon|kiwi|fig|plum|peach|nectarine|cherry|cherries|papaya|lychee|pomegranate|passionfruit|avocado|pineapple|grapefruit|clementine|date|guava|persimmon|apricot)/i.test(p.name);
@@ -19,13 +21,38 @@ const toast=msg=>{const t=$("toast");t.textContent=msg;t.classList.add("show");c
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{toast("Could not save changes on this device")}};
 const monthItems=n=>DATA.produce.filter(p=>p.months&&p.months[n]);
 function getOrigin(p,n=viewedMonth){return p.months?.[n]?.origin||"No UK seasonal entry for this month";}
-function addItem(name,aisle="Fresh Produce",produceId=null){
- const existing=state.items.find(i=>(produceId&&i.produceId===produceId)||norm(i.name)===norm(name));
- if(existing){existing.ticked=false;existing.aisle=aisle||existing.aisle;save();renderList();renderSeason();toast("Already on your list");return}
- state.items.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),name,aisle:aisle||state.aisleMap[norm(name)]||"Other",produceId,ticked:false});
- save();renderList();renderSeason();toast("Added "+name);
+const EXTRA_CATALOGUE=[
+ ["bananas","Bananas","Fresh Produce","Fruit",["banana"]],["blueberries","Blueberries","Fresh Produce","Berries",["blueberry"]],["green-grapes","Green Grapes","Fresh Produce","Fruit",["grapes","grape"]],["pears","Pears","Fresh Produce","Fruit",["pear","ripe pears","ripe and ready pears"]],["roasting-potatoes","Roasting Potatoes","Fresh Produce","Potatoes & Roots",["potatoes","roast potatoes","best potatoes"]],["carrots","Carrots","Fresh Produce","Potatoes & Roots",["carrot"]],["onions","Brown Onions","Fresh Produce","Vegetables",["onions","onion"]],["red-onions","Red Onions","Fresh Produce","Vegetables",["red onion"]],["garlic","Garlic","Fresh Produce","Vegetables",["garlic bulbs"]],["broccoli","Broccoli","Fresh Produce","Vegetables",["broccoli florets"]],["spinach","Spinach","Fresh Produce","Salad",["baby spinach"]],["lettuce","Lettuce","Fresh Produce","Salad",["lettuce leaves"]],["cucumber","Cucumber","Fresh Produce","Salad",["cucumbers"]],["lemons","Lemons","Fresh Produce","Fruit",["lemon"]],["limes","Limes","Fresh Produce","Fruit",["lime"]],["oranges","Oranges","Fresh Produce","Fruit",["orange"]],["avocados","Avocados","Fresh Produce","Fruit",["avocado"]],["fresh-basil","Fresh Basil","Fresh Produce","Herbs",["basil"]],["fresh-coriander","Fresh Coriander","Fresh Produce","Herbs",["coriander","cilantro"]],
+ ["white-bread","White Bread","Bakery","Bread",["loaf of white bread"]],["wholemeal-bread","Wholemeal Bread","Bakery","Bread",["wholemeal loaf"]],["bagels","Bagels","Bakery","Bread",["bagel"]],["wraps","Tortilla Wraps","Bakery","Bread",["wraps","tortilla"]],["croissants","Croissants","Bakery","Bakery & Cakes",["croissant"]],
+ ["whole-milk","Whole Milk","Chilled & Dairy","Milk & Cream",["full fat milk","milk"]],["semi-skimmed-milk","Semi-skimmed Milk","Chilled & Dairy","Milk & Cream",["semi skimmed milk"]],["skimmed-milk","Skimmed Milk","Chilled & Dairy","Milk & Cream",["skimmed milk"]],["oat-milk","Oat Milk","Chilled & Dairy","Milk & Cream",["oat drink"]],["cheddar","Cheddar Cheese","Chilled & Dairy","Cheese",["cheddar"]],["mozzarella","Mozzarella","Chilled & Dairy","Cheese",["mozzarella cheese"]],["eggs","Free-range Eggs","Chilled & Dairy","Eggs",["eggs","egg"]],["butter","Salted Butter","Chilled & Dairy","Butter & Spreads",["butter"]],["cream-cheese","Cream Cheese","Chilled & Dairy","Cheese",["soft cheese"]],["hummus","Hummus","Chilled & Dairy","Chilled Foods",["houmous"]],
+ ["chicken-breast","Chicken Breast","Meat & Fish","Poultry",["chicken breasts","chicken"]],["minced-beef","Beef Mince","Meat & Fish","Meat",["mince","minced beef"]],["salmon","Salmon Fillets","Meat & Fish","Fish & Seafood",["salmon"]],["tuna-steaks","Tuna Steaks","Meat & Fish","Fish & Seafood",["tuna"]],["sausages","Sausages","Meat & Fish","Meat",["sausage"]],["tofu","Tofu","Meat & Fish","Plant-based",["firm tofu"]],
+ ["frozen-peas","Frozen Peas","Freezer","Frozen Fruit & Vegetables",["peas"]],["frozen-berries","Frozen Mixed Berries","Freezer","Frozen Fruit & Vegetables",["frozen berries"]],["frozen-spinach","Frozen Spinach","Freezer","Frozen Fruit & Vegetables",[]],["ice-cream","Ice Cream","Freezer","Frozen Desserts",["icecream"]],
+ ["basmati-rice","Basmati Rice","Cupboard","Rice & Grains",["rice","basmati"]],["brown-rice","Brown Rice","Cupboard","Rice & Grains",[]],["penne","Penne Pasta","Cupboard","Pasta & Noodles",["penne past","pasta","penne pasta"]],["spaghetti","Spaghetti","Cupboard","Pasta & Noodles",["spagetti"]],["noodles","Noodles","Cupboard","Pasta & Noodles",["egg noodles"]],["chickpeas","Chickpeas","Cupboard","Tinned & Jarred",["chick pea","garbanzo beans"]],["kidney-beans","Kidney Beans","Cupboard","Tinned & Jarred",["red kidney beans"]],["chopped-tomatoes","Tinned Chopped Tomatoes","Cupboard","Tinned & Jarred",["tinned tomatoes","chopped tomatoes"]],["tomato-puree","Tomato Purée","Cupboard","Tinned & Jarred",["tomato paste"]],["coconut-milk","Coconut Milk","Cupboard","Tinned & Jarred",[]],["olive-oil","Extra Virgin Olive Oil","Cupboard","Oils & Condiments",["olive oil","evoo"]],["rapeseed-oil","Rapeseed Oil","Cupboard","Oils & Condiments",[]],["soy-sauce","Soy Sauce","Cupboard","Oils & Condiments",["soya sauce"]],["balsamic-vinegar","Balsamic Vinegar","Cupboard","Oils & Condiments",[]],["plain-flour","Plain Flour","Cupboard","Baking",["flour"]],["self-raising-flour","Self-raising Flour","Cupboard","Baking",["self raising flour"]],["caster-sugar","Caster Sugar","Cupboard","Baking",["sugar"]],["bicarbonate","Bicarbonate of Soda","Cupboard","Baking",["bicarb","baking soda"]],["walnuts","Walnuts","Cupboard","Dried Fruit & Nuts",["walnut pieces"]],["almonds","Almonds","Cupboard","Dried Fruit & Nuts",["almond"]],["peanut-butter","Peanut Butter","Cupboard","Breakfast",[]],["porridge-oats","Porridge Oats","Cupboard","Breakfast",["oats"]],["cornflakes","Cornflakes","Cupboard","Breakfast",["corn flakes"]],["crisps","Crisps","Cupboard","Snacks",["crisps"]],["hula-hoops","Hula Hoops","Cupboard","Snacks",["hula hoops crisps"]],
+ ["still-water","Still Water","Drinks","Water",["water"]],["orange-juice","Orange Juice","Drinks","Juice",[]],["apple-juice","Apple Juice","Drinks","Juice",[]],["tea-bags","Tea Bags","Drinks","Tea & Coffee",["tea"]],["coffee","Ground Coffee","Drinks","Tea & Coffee",["coffee"]],["washing-up-liquid","Washing-up Liquid","Household","Cleaning",["washing up liquid"]],["dishwasher-tablets","Dishwasher Tablets","Household","Cleaning",[]],["laundry-detergent","Laundry Detergent","Household","Laundry",["washing powder","washing liquid"]],["toilet-roll","Toilet Roll","Household","Paper & Household",["toilet paper"]],["kitchen-roll","Kitchen Roll","Household","Paper & Household",[]],["bin-bags","Bin Bags","Household","Cleaning",["rubbish bags"]],["toothpaste","Toothpaste","Household","Personal Care",[]]
+];
+function makeCatalogue(){
+ const map=new Map();
+ const add=(id,name,aisle,subcategory,aliases=[],produceId=null,isStaple=false)=>{if(!map.has(id))map.set(id,{id,name,aisle,subcategory,aliases:[name.toLowerCase(),...aliases].map(norm),produceId,isStaple});};
+ DATA.produce.forEach(p=>add(p.id,p.name,"Fresh Produce",isVeg(p)?"Vegetables":"Fruit",[p.name.toLowerCase().replace(/s$/,"" )],p.id,false));
+ DATA.staples.forEach((x,i)=>add("staple-"+i,x.name,x.aisle, x.aisle==="Bakery"?"Bread":x.aisle==="Cupboard"?"Oils & Condiments":"Chilled Foods",[],null,true));
+ EXTRA_CATALOGUE.forEach(x=>add(x[0],x[1],x[2],x[3],x[4]));
+ return [...map.values()];
 }
+const CATALOGUE=makeCatalogue();
+function addItem(name,aisle="Other",produceId=null,catalogueItem=null){
+ const cat=catalogueItem||CATALOGUE.find(x=>x.produceId===produceId)||CATALOGUE.find(x=>norm(x.name)===norm(name));
+ const chosenAisle=aisle&&aisle!=="Auto"?aisle:(cat?.aisle||"Other");
+ const existing=state.items.find(i=>(produceId&&i.produceId===produceId)||norm(i.name)===norm(name));
+ if(existing){existing.ticked=false;save();renderList();renderSeason();toast("Already on your list");return}
+ state.items.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),catalogueItemId:cat?.id||null,name:cat?.name||name,aisle:chosenAisle,subcategory:cat?.subcategory||"Uncategorised",produceId:produceId||cat?.produceId||null,ticked:false,quantity:"",unit:"",notes:"",isFavourite:state.favourites.includes(cat?.id)});
+ save();renderList();renderSeason();toast("Added "+(cat?.name||name));
+}
+function editAisle(item,value){item.aisle=value; if(!item.subcategory)item.subcategory="Uncategorised";save();renderList();}
+function fuzzyScore(query,candidate){if(candidate.startsWith(query))return 0;if(candidate.includes(query))return 2;let qi=0;for(const ch of candidate){if(ch===query[qi])qi++;if(qi===query.length)return 4+(candidate.length-query.length)*.02;}return 99;}
+function suggestionsFor(query){const q=norm(query);if(!q)return [];return CATALOGUE.map(c=>{const names=[c.name,...c.aliases];let score=99;names.forEach((n,i)=>{if(n===q)score=Math.min(score,i===0?0:1);else if(n.startsWith(q))score=Math.min(score,i===0?2:3);else if(n.includes(q))score=Math.min(score,i===0?5:6);else if(q.length>=4)score=Math.min(score,fuzzyScore(q,n)+8);});if(state.favourites.includes(c.id))score-=.25;return {c,score};}).filter(x=>x.score<20).sort((a,b)=>a.score-b.score||a.c.name.localeCompare(b.c.name)).slice(0,8).map(x=>x.c);}
+function renderSuggestions(){const input=$("quickAddInput"),box=$("suggestionList"),items=suggestionsFor(input.value);box.innerHTML="";if(!input.value.trim()||!items.length){box.hidden=true;input.setAttribute("aria-expanded","false");return;}items.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="suggestion-option";b.setAttribute("role","option");const n=document.createElement("span");n.className="suggestion-name";n.textContent=c.name;const m=document.createElement("span");m.className="suggestion-meta";m.textContent=c.aisle+" · "+c.subcategory;b.append(n,m);b.addEventListener("click",()=>{addItem(c.name,$("quickAddAisle").value||c.aisle,c.produceId,c);input.value="";box.hidden=true;input.setAttribute("aria-expanded","false");});box.append(b);});box.hidden=false;input.setAttribute("aria-expanded","true");}
 function organicLabel(p){return p.organicPriority==="high"?"Higher priority":p.organicPriority==="moderate"?"Moderate priority":p.organicPriority==="low"?"Lower priority":"Not specifically ranked";}
+
 function renderMonthPicker(){
  $("monthSelect").innerHTML=DATA.months.map((m,i)=>`<option value="${i+1}" ${i+1===viewedMonth?"selected":""}>${m}</option>`).join("");
  $("monthSelect").addEventListener("change",e=>{viewedMonth=+e.target.value;renderSeason();renderGuide()});
@@ -136,7 +163,35 @@ function renderSources(){
 }
 function renderStaples(){
  $("staplesChips").innerHTML="";
- DATA.staples.forEach(s=>{const b=document.createElement("button");b.className="staple-chip";b.textContent="+ "+s.name;b.addEventListener("click",()=>addItem(s.name,s.aisle));$("staplesChips").append(b)});
+ const staples=[...DATA.staples,...CATALOGUE.filter(c=>state.staples.includes(c.id)||state.favourites.includes(c.id)).map(c=>({name:c.name,aisle:c.aisle,catalogueId:c.id}))];
+ const unique=[...new Map(staples.map(x=>[x.name.toLowerCase(),x])).values()];
+ unique.forEach(x=>{const c=CATALOGUE.find(z=>z.id===x.catalogueId)||CATALOGUE.find(z=>norm(z.name)===norm(x.name));const b=document.createElement("button");b.className="staple-chip";b.textContent="+ "+x.name;b.addEventListener("click",()=>addItem(x.name,x.aisle,c?.produceId,c));$("staplesChips").append(b)});
+}
+function renderList(){
+ const remaining=state.items.filter(i=>!i.ticked).length,ticked=state.items.length-remaining;
+ $("navBadge").textContent=remaining;$("navBadge").classList.toggle("hidden",!remaining);
+ $("listSummary").textContent=state.items.length?`${remaining} left to grab · ${ticked} done`:"Your list is empty";
+ $("clearTickedBtn").classList.toggle("hidden",!ticked);
+ const root=$("listGroups");root.innerHTML="";
+ if(!state.items.length){root.innerHTML='<div class="empty-state">Your list is empty. Add seasonal produce or tap a weekly staple above.</div>';return;}
+ const mode=$("listViewMode")?.value||"aisle";
+ const active=state.items.filter(i=>!i.ticked),done=state.items.filter(i=>i.ticked);
+ const sortItems=arr=>arr.sort((a,b)=>mode==="flat"?a.name.localeCompare(b.name):(()=>{const ai=SUBCATEGORY_ORDER[a.aisle]||[],as=ai.indexOf(a.subcategory),bs=ai.indexOf(b.subcategory);return (as<0?99:as)-(bs<0?99:bs)||a.name.localeCompare(b.name)})());
+ const makeRow=item=>{
+  const row=document.createElement("div");row.className="list-row"+(item.ticked?" done-row":"");
+  const b=document.createElement("button");b.className="list-item"+(item.ticked?" ticked":"");b.setAttribute("aria-pressed",String(item.ticked));
+  const circle=document.createElement("span");circle.className="circle-check";circle.textContent="✓";
+  const textWrap=document.createElement("span");textWrap.style.minWidth="0";const text=document.createElement("span");text.className="list-item-name";text.textContent=item.name;textWrap.append(text);
+  if(item.quantity){const q=document.createElement("small");q.className="list-item-note";q.textContent=" · "+item.quantity+(item.unit?" "+item.unit:"");textWrap.append(q)}
+  b.append(circle,textWrap);b.addEventListener("click",()=>{item.ticked=!item.ticked;save();renderList();renderSeason()});
+  const edit=document.createElement("select");edit.className="row-aisle-select";edit.setAttribute("aria-label","Change aisle for "+item.name);AISLE_ORDER.forEach(a=>{const op=document.createElement("option");op.value=a;op.textContent=a;op.selected=a===item.aisle;edit.append(op)});edit.addEventListener("change",()=>editAisle(item,edit.value));
+  const fav=document.createElement("button");fav.className="row-fav"+(item.isFavourite?" active":"");fav.textContent="★";fav.setAttribute("aria-label",item.isFavourite?"Remove favourite":"Add favourite");fav.addEventListener("click",()=>{item.isFavourite=!item.isFavourite;const id=item.catalogueItemId;if(id){state.favourites=state.favourites.filter(x=>x!==id);if(item.isFavourite)state.favourites.push(id);}save();renderList();renderStaples()});
+  const del=document.createElement("button");del.className="btn-remove-row";del.textContent="×";del.setAttribute("aria-label","Remove "+item.name);del.addEventListener("click",()=>{state.items=state.items.filter(x=>x.id!==item.id);save();renderList();renderSeason();toast("Removed "+item.name)});
+  row.append(b,edit,fav,del);return row;
+ };
+ const groups=mode==="flat"?[{aisle:"All items",items:sortItems([...active])}]:AISLE_ORDER.map(aisle=>({aisle,items:sortItems(active.filter(i=>i.aisle===aisle))})).filter(g=>g.items.length);
+ groups.forEach(g=>{if(!g.items.length)return;const group=document.createElement("section");group.className="aisle-card";const head=document.createElement("div");head.className="aisle-header";head.innerHTML=`<span>${g.aisle}</span><span>${g.items.length}</span>`;group.append(head);let last="";g.items.forEach(item=>{if(mode==="aisle"&&item.subcategory&&item.subcategory!==last){const sub=document.createElement("div");sub.className="list-subhead";sub.textContent=item.subcategory;group.append(sub);last=item.subcategory;}group.append(makeRow(item));});root.append(group);});
+ if(done.length){const section=document.createElement("section");section.className="done-section";const toggle=document.createElement("button");toggle.className="done-toggle";toggle.innerHTML=`<span>✓ Done · ${done.length}</span><span>Show / hide</span>`;const content=document.createElement("div");content.className="done-items";content.hidden=true;done.forEach(i=>content.append(makeRow(i)));toggle.addEventListener("click",()=>content.hidden=!content.hidden);section.append(toggle,content);root.append(section);}
 }
 function renderList(){
  const remaining=state.items.filter(i=>!i.ticked).length,ticked=state.items.length-remaining;
@@ -174,8 +229,13 @@ function init(){
  $("filterStrip").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".filter-pill").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",String(x===b))});renderSeason()});
  $("produceSearch").addEventListener("input",e=>{search=e.target.value;renderSeason()});
  $("originSearch").addEventListener("input",e=>{originSearch=e.target.value;renderOrigins()});
- $("quickAddForm").addEventListener("submit",e=>{e.preventDefault();const name=$("quickAddInput").value.trim();if(!name)return;addItem(name,$("quickAddAisle").value||"Other");$("quickAddInput").value="";$("quickAddAisle").value=""});
+ $("quickAddInput").addEventListener("input",renderSuggestions);
+ $("quickAddInput").addEventListener("keydown",e=>{if(e.key==="Escape"){$("suggestionList").hidden=true;return;}if(e.key==="Enter"){const first=$("suggestionList").querySelector("button");if(first&&!$("suggestionList").hidden){e.preventDefault();first.click();}}});
+ document.addEventListener("click",e=>{if(!e.target.closest(".autocomplete-wrap")){$("suggestionList").hidden=true;$("quickAddInput").setAttribute("aria-expanded","false");}});
+ $("quickAddForm").addEventListener("submit",e=>{e.preventDefault();const name=$("quickAddInput").value.trim();if(!name)return;const match=suggestionsFor(name)[0];if(match&&norm(match.name)===norm(name)){addItem(match.name,$("quickAddAisle").value||match.aisle,match.produceId,match);}else{addItem(name,$("quickAddAisle").value||"Other");}$("quickAddInput").value="";$("suggestionList").hidden=true;$("quickAddAisle").value="";});
+ $("listViewMode").addEventListener("change",renderList);
  $("clearTickedBtn").addEventListener("click",()=>{state.items=state.items.filter(i=>!i.ticked);save();renderList();renderSeason();toast("Cleared ticked items")});
 }
+state.items=state.items.map(i=>{const cat=CATALOGUE.find(c=>c.produceId&&c.produceId===i.produceId)||CATALOGUE.find(c=>norm(c.name)===norm(i.name));return {...i,aisle:AISLE_ORDER.includes(i.aisle)?i.aisle:(cat?.aisle||"Other"),subcategory:i.subcategory||cat?.subcategory||"Uncategorised",catalogueItemId:i.catalogueItemId||cat?.id||null,isFavourite:!!i.isFavourite};});
 init();
 })();

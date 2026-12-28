@@ -396,9 +396,13 @@ window.BOBS_DATA = {
   ],
   "aisles": [
     "Fresh Produce",
-    "Chilled & Dairy",
     "Bakery",
+    "Chilled & Dairy",
+    "Meat & Fish",
+    "Freezer",
     "Cupboard",
+    "Drinks",
+    "Household",
     "Other"
   ],
   "staples": [
