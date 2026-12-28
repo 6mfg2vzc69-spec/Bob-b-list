@@ -1,3 +1,4 @@
+
 (() => {
 "use strict";
 const DATA=window.BOBS_DATA;
@@ -192,28 +193,6 @@ function renderList(){
  const groups=mode==="flat"?[{aisle:"All items",items:sortItems([...active])}]:AISLE_ORDER.map(aisle=>({aisle,items:sortItems(active.filter(i=>i.aisle===aisle))})).filter(g=>g.items.length);
  groups.forEach(g=>{if(!g.items.length)return;const group=document.createElement("section");group.className="aisle-card";const head=document.createElement("div");head.className="aisle-header";head.innerHTML=`<span>${g.aisle}</span><span>${g.items.length}</span>`;group.append(head);let last="";g.items.forEach(item=>{if(mode==="aisle"&&item.subcategory&&item.subcategory!==last){const sub=document.createElement("div");sub.className="list-subhead";sub.textContent=item.subcategory;group.append(sub);last=item.subcategory;}group.append(makeRow(item));});root.append(group);});
  if(done.length){const section=document.createElement("section");section.className="done-section";const toggle=document.createElement("button");toggle.className="done-toggle";toggle.innerHTML=`<span>✓ Done · ${done.length}</span><span>Show / hide</span>`;const content=document.createElement("div");content.className="done-items";content.hidden=true;done.forEach(i=>content.append(makeRow(i)));toggle.addEventListener("click",()=>content.hidden=!content.hidden);section.append(toggle,content);root.append(section);}
-}
-function renderList(){
- const remaining=state.items.filter(i=>!i.ticked).length,ticked=state.items.length-remaining;
- $("navBadge").textContent=remaining;$("navBadge").classList.toggle("hidden",!remaining);
- $("listSummary").textContent=state.items.length?`${remaining} left to grab`:"Your list is empty";
- $("clearTickedBtn").classList.toggle("hidden",!ticked);
- const root=$("listGroups");root.innerHTML="";
- if(!state.items.length){root.innerHTML='<div class="empty-state">Your list is empty. Add seasonal produce or tap a weekly staple above.</div>';return}
- DATA.aisles.forEach(aisle=>{
-  const items=state.items.filter(i=>i.aisle===aisle);if(!items.length)return;
-  const group=document.createElement("section");group.className="aisle-card";
-  const head=document.createElement("div");head.className="aisle-header";head.innerHTML=`<span>${aisle}</span><span>${items.length}</span>`;group.append(head);
-  items.forEach(item=>{
-   const row=document.createElement("div");row.className="list-row";
-   const b=document.createElement("button");b.className="list-item"+(item.ticked?" ticked":"");b.setAttribute("aria-pressed",String(item.ticked));
-   const circle=document.createElement("span");circle.className="circle-check";circle.textContent="✓";
-   const text=document.createElement("span");text.className="list-item-name";text.textContent=item.name;b.append(circle,text);
-   b.addEventListener("click",()=>{item.ticked=!item.ticked;save();renderList();renderSeason()});
-   const del=document.createElement("button");del.className="btn-remove-row";del.textContent="×";del.setAttribute("aria-label","Remove "+item.name);del.addEventListener("click",()=>{state.items=state.items.filter(x=>x.id!==item.id);save();renderList();renderSeason();toast("Removed "+item.name)});
-   row.append(b,del);group.append(row);
-  });root.append(group);
- });
 }
 function showScreen(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));
