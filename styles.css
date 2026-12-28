@@ -63,3 +63,5 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 .bottom-nav{border-top:3px solid var(--line);border-radius:24px 24px 0 0}
 .nav-tab{color:var(--muted)}
 .nav-tab.active>span{background:#ffe0ec;border-radius:12px;padding:3px 10px;box-shadow:0 3px 0 #f0c0d0}
+.details-cue{font-size:.7rem;font-weight:800;color:var(--muted);text-decoration:underline}
+.card-main[aria-expanded="true"] .details-cue{opacity:.55}

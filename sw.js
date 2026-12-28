@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "bobs-list-v2026.12.28-6";
+const CACHE_NAME = "bobs-list-v2026.12.28-7";
 
 const ASSETS = [
   "./",

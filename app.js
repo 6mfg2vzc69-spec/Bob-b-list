@@ -10,7 +10,10 @@ const AISLE_ORDER=["Fresh Produce","Bakery","Chilled & Dairy","Meat & Fish","Fre
 const SUBCATEGORY_ORDER={"Fresh Produce":["Fruit","Berries","Salad","Vegetables","Potatoes & Roots","Herbs","Exotic Produce"],"Bakery":["Bread","Bakery & Cakes"],"Chilled & Dairy":["Milk & Cream","Yoghurt","Cheese","Eggs","Butter & Spreads","Chilled Foods"],"Meat & Fish":["Meat","Poultry","Fish & Seafood","Plant-based"],"Freezer":["Frozen Fruit & Vegetables","Frozen Meals","Frozen Desserts"],"Cupboard":["Rice & Grains","Pasta & Noodles","Tinned & Jarred","Oils & Condiments","Baking","Dried Fruit & Nuts","Snacks","Breakfast"],"Drinks":["Water","Juice","Tea & Coffee","Other Drinks"],"Household":["Cleaning","Laundry","Paper & Household","Personal Care"],"Other":["Uncategorised"]};
 const DUPES={parsnips:"parsnip",pears:"pear","carrot-storage":"carrot",strawberries:"strawberry",raspberries:"raspberry",cherries:"cherry",passionfruit:"passion-fruit",mangoes:"mango",avocados:"avocado",peppers:"pepper","sweet-potatoes":"sweet-potato",pomegranates:"pomegranate"};
 const merged=new Map();
-DATA.produce.forEach(p=>{const id=DUPES[p.id]||p.id,base=merged.get(id);if(!base){merged.set(id,{...p,id});return}base.months={...p.months,...base.months}});
+DATA.produce.forEach(p=>{const id=DUPES[p.id]||p.id,base=merged.get(id);if(!base){merged.set(id,{...p,id});return}
+const months={...p.months,...base.months};
+Object.keys(p.months||{}).forEach(k=>{const a=base.months?.[k],b=p.months[k];if(a&&b.origin&&!a.origin.includes(b.origin))months[k]={...a,origin:a.origin+"; also listed: "+b.origin+(b.verification?" (unverified)":"")}});
+base.months=months;base.altNames=[...(base.altNames||[]),p.name];base.notes=base.notes||p.notes;});
 DATA.produce=[...merged.values()];
 let saved={items:[],hiddenIds:[],aisleMap:{}};
 try{
@@ -37,7 +40,7 @@ const EXTRA_CATALOGUE=[
 function makeCatalogue(){
  const map=new Map();
  const add=(id,name,aisle,subcategory,aliases=[],produceId=null,isStaple=false)=>{if(!map.has(id))map.set(id,{id,name,aisle,subcategory,aliases:[name.toLowerCase(),...aliases].map(norm),produceId,isStaple});};
- DATA.produce.forEach(p=>add(p.id,p.name,"Fresh Produce",isVeg(p)?"Vegetables":"Fruit",[p.name.toLowerCase().replace(/s$/,"" )],p.id,false));
+ DATA.produce.forEach(p=>add(p.id,p.name,"Fresh Produce",isVeg(p)?"Vegetables":"Fruit",[p.name.toLowerCase().replace(/s$/,"" ),...(p.altNames||[])],p.id,false));
  DATA.staples.forEach((x,i)=>add("staple-"+i,x.name,x.aisle, x.aisle==="Bakery"?"Bread":x.aisle==="Cupboard"?"Oils & Condiments":"Chilled Foods",[],null,true));
  EXTRA_CATALOGUE.forEach(x=>add(x[0],x[1],x[2],x[3],x[4]));
  return [...map.values()];
@@ -61,27 +64,34 @@ function renderMonthPicker(){
  $("monthSelect").innerHTML=DATA.months.map((m,i)=>`<option value="${i+1}" ${i+1===viewedMonth?"selected":""}>${m}</option>`).join("");
  $("monthSelect").addEventListener("change",e=>{viewedMonth=+e.target.value;renderSeason();renderGuide()});
 }
-const EMOJI=[[/pineapple/,"🍍"],[/watermelon/,"🍉"],[/sweet potato/,"🍠"],[/potato/,"🥔"],[/peach|nectarine/,"🍑"],[/apple/,"🍎"],[/pear$/,"🍐"],[/strawberr/,"🍓"],[/blueberr|currant|damson|plum/,"🫐"],[/cherr/,"🍒"],[/grape(?!fruit)/,"🍇"],[/banana|plantain/,"🍌"],[/mango/,"🥭"],[/avocado/,"🥑"],[/kiwi/,"🥝"],[/melon/,"🍈"],[/coconut/,"🥥"],[/lemon|lime/,"🍋"],[/orange|clementine|mandarin|grapefruit/,"🍊"],[/tomato/,"🍅"],[/carrot/,"🥕"],[/broccoli|cauliflower/,"🥦"],[/mushroom/,"🍄"],[/garlic/,"🧄"],[/onion|shallot/,"🧅"],[/chilli/,"🌶️"],[/pepper/,"🫑"],[/cucumber|courgette/,"🥒"],[/aubergine/,"🍆"],[/sweetcorn/,"🌽"],[/chestnut/,"🌰"],[/ginger/,"🫚"],[/\bpea\b|bean|mangetout/,"🫛"]];
+const EMOJI=[[/pineapple/,"🍍"],[/watermelon/,"🍉"],[/sweet potato/,"🍠"],[/potato/,"🥔"],[/peach|nectarine/,"🍑"],[/apple/,"🍎"],[/pear$/,"🍐"],[/strawberr|raspberr|loganberr|tayberr/,"🍓"],[/blackberr|elderberr/,"🫐"],[/blueberr|currant|damson|plum/,"🫐"],[/cherr/,"🍒"],[/grape(?!fruit)/,"🍇"],[/banana|plantain/,"🍌"],[/mango/,"🥭"],[/avocado/,"🥑"],[/kiwi/,"🥝"],[/melon/,"🍈"],[/coconut/,"🥥"],[/lemon|lime/,"🍋"],[/orange|clementine|mandarin|grapefruit/,"🍊"],[/tomato/,"🍅"],[/carrot/,"🥕"],[/broccoli|cauliflower/,"🥦"],[/mushroom/,"🍄"],[/garlic/,"🧄"],[/onion|shallot/,"🧅"],[/chilli/,"🌶️"],[/pepper/,"🫑"],[/cucumber|courgette/,"🥒"],[/aubergine/,"🍆"],[/sweetcorn/,"🌽"],[/chestnut/,"🌰"],[/ginger/,"🫚"],[/\bpea\b|bean|mangetout/,"🫛"]];
 function kindOf(p){const n=norm(p.name);if(/orange|lemon|lime|clementine|mandarin|grapefruit/.test(n))return "citrus";if(/basil|coriander|dill|mint|parsley|sorrel|lettuce|rocket|spinach|kale|cress|cabbage|greens|chard|salad|chicory|pak choi/.test(n))return "leaf";return isFruit(p)?"fruit":"veg";}
-function emojiOf(p){const n=norm(p.name),hit=EMOJI.find(([r])=>r.test(n));return hit?hit[1]:{citrus:"🍊",leaf:"🥬",fruit:"🍑",veg:"🌱"}[kindOf(p)];}
+function emojiOf(p){const n=norm(p.name),hit=EMOJI.find(([r])=>r.test(n));return hit?hit[1]:{citrus:"🍊",leaf:"🥬",fruit:"🧺",veg:"🌱"}[kindOf(p)];}
+const NAME_HUE=[[/red cabbage|red onion|beetroot|plum|fig/,[300,60]],[/rhubarb|dragon|lychee/,[340,80]],[/raspberr|redcurrant|radish|pomegranate|cranberr/,[355,80]],[/squash|pumpkin|apricot|persimmon/,[28,90]],[/blackberr|blackcurrant|elderberr|loganberr|tayberr|damson|passion/,[270,60]],[/parsnip|swede|turnip|celeriac|artichoke|date/,[42,55]]];
+const EMOJI_HUE=[["🍎🍓🍒🍅🌶🍉",[355,85]],["🥕🍊🥭🍑🍠",[28,95]],["🍋🍌🍍🌽",[50,95]],["🍇🍆🫐",[270,65]],["🥔🧄🧅🥥🌰🍄🫚",[35,50]],["🥦🥒🥑🥝🫛🫑🥬🍈🍐🌱",[110,50]]];
+function hueOf(p){const n=norm(p.name),byName=NAME_HUE.find(([r])=>r.test(n));if(byName)return byName[1];const e=Array.from(emojiOf(p))[0],hit=EMOJI_HUE.find(([set])=>set.includes(e));return hit?hit[1]:[35,40];}
 function card(p){
  const m=p.months?.[viewedMonth],priority=p.organicPriority==="high";
  const on=state.items.some(i=>i.produceId===p.id&&!i.ticked);
- const el=document.createElement("article");el.className="produce-card "+kindOf(p);
+ const el=document.createElement("article");el.className="produce-card";
+ const [hue,sat]=hueOf(p);el.style.setProperty("--tint",`hsl(${hue} ${sat}% 93%)`);el.style.setProperty("--edge",`hsl(${hue} ${sat}% 79%)`);
  const row=document.createElement("div");row.className="card-row";
  const icon=document.createElement("span");icon.className="card-emoji";icon.textContent=emojiOf(p);icon.setAttribute("aria-hidden","true");
  const more=document.createElement("button");more.type="button";more.className="card-main";more.setAttribute("aria-expanded","false");
  const h=document.createElement("span");h.className="item-title";h.textContent=p.name;
  const origin=document.createElement("span");origin.className="origin-cue";origin.textContent=(m?.origin||"See origin notes").split(" — ")[0]+(m?.verification?" · unverified":"");
  const tags=document.createElement("span");tags.className="badge-row";
- [m?.status==="peak"&&"Peak now",priority&&"Organic priority"].filter(Boolean).forEach(t=>{const x=document.createElement("span");x.className="mini-badge";x.textContent=t;tags.append(x)});
- more.append(h,origin,tags);
+ [m?.status==="peak"?"Peak now":m&&"In season",priority&&"Organic priority"].filter(Boolean).forEach(t=>{const x=document.createElement("span");x.className="mini-badge";x.textContent=t;tags.append(x)});
+ const cue=document.createElement("span");cue.className="details-cue";cue.textContent="Details ▾";
+ more.append(h,origin,tags,cue);
  const add=document.createElement("button");add.type="button";add.className="btn-add-item"+(on?" in-list":"");add.textContent=on?"✓":"+";add.setAttribute("aria-label",(on?"On your list: ":"Add to list: ")+p.name);add.addEventListener("click",()=>addItem(p.name,"Fresh Produce",p.id));
  row.append(icon,more,add);
  const detail=document.createElement("div");detail.className="card-detail";detail.hidden=true;
  const lines=[
   ["Season",m?.origin||"No UK season listed for this month"],
-  ["Evidence confidence",p.evidenceConfidence||"Not recorded"],
+  ["Evidence confidence",m?.verification?"Low for this month’s origin (unverified draft lead)":p.evidenceConfidence||"Not recorded"],
+  ["UK import partners",(p.commonUkImportOrigins||[]).join(", ")||"Not recorded"],
+  ["Notes",p.notes||"None"],
   ["Organic priority",organicLabel(p)],
   ["Buying direction",p.buyingDirection||"Compare the labelled origin, freshness and growing method."],
   ["Origin evidence",p.originEvidenceType||"No product-specific import ranking in this release."],
@@ -102,7 +112,7 @@ function renderSeason(){
   if(filter==="fruit"&&!isFruit(p))return false;
   if(filter==="vegetable"&&!isVeg(p))return false;
   if(filter==="organic"&&p.organicPriority!=="high")return false;
-  return !q||norm(p.name).includes(q);
+  return !q||[p.name,...(p.altNames||[])].some(n=>norm(n).includes(q));
  });
  items.sort((a,b)=>(a.months[viewedMonth].status===b.months[viewedMonth].status? a.name.localeCompare(b.name):a.months[viewedMonth].status==="peak"?-1:1));
  $("seasonHeading").textContent=`What’s good in ${monthName(viewedMonth)}?`;
@@ -141,7 +151,7 @@ function renderOrganic(){
 }
 function renderOrigins(){
  const q=norm(originSearch);
- const items=DATA.produce.filter(p=>!q||norm(p.name).includes(q)).filter(p=>(p.commonUkImportOrigins?.length||Object.keys(p.months||{}).length));
+ const items=DATA.produce.filter(p=>!q||[p.name,...(p.altNames||[])].some(n=>norm(n).includes(q))).filter(p=>(p.commonUkImportOrigins?.length||Object.keys(p.months||{}).length));
  $("originList").innerHTML="";
  items.sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>{
   const el=document.createElement("article");el.className="origin-card";
