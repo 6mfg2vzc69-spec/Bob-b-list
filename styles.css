@@ -421,7 +421,24 @@ a{color:inherit}
   font-size:.68rem;
   font-weight:700;
   color:var(--purple-dark);
-  margin-top:4px;
+  margin-top:6px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+
+.details-cue::after{
+  content:"";
+  width:0;
+  height:0;
+  border-left:4px solid transparent;
+  border-right:4px solid transparent;
+  border-top:5px solid var(--purple-dark);
+  transition:transform .15s ease;
+}
+
+.produce-card.is-open .details-cue::after{
+  transform:rotate(180deg);
 }
 
 .btn-add-item{
@@ -452,9 +469,13 @@ a{color:inherit}
 .card-detail{
   border-top:1px solid rgba(0,0,0,.06);
   padding:12px 14px 14px;
-  display:grid;
+  display:none; /* closed by default — do not use only [hidden], display:grid would override it */
   gap:7px;
   background:rgba(255,255,255,.55);
+}
+
+.produce-card.is-open .card-detail{
+  display:grid;
 }
 
 .detail-line{

@@ -606,22 +606,26 @@
 
     const cue = document.createElement("span");
     cue.className = "details-cue";
-    cue.textContent = "Details ▾";
+    cue.textContent = "Tap for details";
 
     more.append(h, origin, tags, cue);
+    more.setAttribute("aria-label", p.name + " — tap for details");
 
     const add = document.createElement("button");
     add.type = "button";
     add.className = "btn-add-item" + (on ? " in-list" : "");
     add.textContent = on ? "✓" : "+";
     add.setAttribute("aria-label", (on ? "On your list: " : "Add to list: ") + p.name);
-    add.addEventListener("click", () => addItem(p.name, "Fresh Produce", p.id));
+    add.addEventListener("click", (e) => {
+      e.stopPropagation();
+      addItem(p.name, "Fresh Produce", p.id);
+    });
 
     row.append(icon, more, add);
 
     const detail = document.createElement("div");
     detail.className = "card-detail";
-    detail.hidden = true;
+    detail.id = "detail-" + p.id;
 
     const lines = [
       ["Season", m?.origin || "No UK season listed for this month"],
@@ -651,14 +655,19 @@
     hideBtn.type = "button";
     hideBtn.className = "btn-hide";
     hideBtn.textContent = "Hide on this device";
-    hideBtn.addEventListener("click", () => hideProduce(p.id));
+    hideBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      hideProduce(p.id);
+    });
     actions.append(hideBtn);
     detail.append(actions);
 
+    more.setAttribute("aria-controls", detail.id);
     more.addEventListener("click", () => {
-      detail.hidden = !detail.hidden;
-      more.setAttribute("aria-expanded", String(!detail.hidden));
-      cue.textContent = detail.hidden ? "Details ▾" : "Details ▴";
+      const open = el.classList.toggle("is-open");
+      more.setAttribute("aria-expanded", String(open));
+      cue.textContent = open ? "Tap to close" : "Tap for details";
+      more.setAttribute("aria-label", p.name + (open ? " — tap to close details" : " — tap for details"));
     });
 
     el.append(row, detail);
