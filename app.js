@@ -46,12 +46,12 @@ function makeCatalogue(){
  return [...map.values()];
 }
 const CATALOGUE=makeCatalogue();
-function addItem(name,aisle="Other",produceId=null,catalogueItem=null){
- const cat=catalogueItem||CATALOGUE.find(x=>x.produceId===produceId)||CATALOGUE.find(x=>norm(x.name)===norm(name));
+function addItem(name,aisle="Other",produceId=null,catalogueItem=null,label=null){
+ const cat=catalogueItem||(produceId&&CATALOGUE.find(x=>x.produceId===produceId))||CATALOGUE.find(x=>norm(x.name)===norm(name));
  const chosenAisle=aisle&&aisle!=="Auto"?aisle:(cat?.aisle||"Other");
  const existing=state.items.find(i=>(produceId&&i.produceId===produceId)||norm(i.name)===norm(name));
  if(existing){existing.ticked=false;save();renderList();renderSeason();toast("Already on your list");return}
- state.items.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),catalogueItemId:cat?.id||null,name:cat?.name||name,aisle:chosenAisle,subcategory:cat?.subcategory||"Uncategorised",produceId:produceId||cat?.produceId||null,ticked:false,quantity:"",unit:"",notes:"",isFavourite:state.favourites.includes(cat?.id)});
+ state.items.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),catalogueItemId:cat?.id||null,name:label||cat?.name||name,aisle:chosenAisle,subcategory:cat?.subcategory||"Uncategorised",produceId:produceId||cat?.produceId||null,ticked:false,quantity:"",unit:"",notes:"",isFavourite:state.favourites.includes(cat?.id)});
  save();renderList();renderSeason();toast("Added "+(cat?.name||name));
 }
 function editAisle(item,value){item.aisle=value; if(!item.subcategory)item.subcategory="Uncategorised";save();renderList();}
@@ -176,13 +176,42 @@ function renderSources(){
   el.append(id,h,p,lim,a);$("sourceList").append(el);
  });
 }
+const COLOURS={"Fresh Produce":["#e3f3df","#4e9a45"],"Bakery":["#fff0cc","#d99a12"],"Chilled & Dairy":["#e0edff","#3f7fd6"],"Meat & Fish":["#ffe1e4","#d65368"],"Freezer":["#d9f4f4","#1f9a9e"],"Cupboard":["#fbe5d6","#c4672f"],"Drinks":["#eee3fb","#8a5ac2"],"Household":["#e5e9ef","#66758c"],"Other":["#eeebe6","#8d8478"]};
+function paint(el,aisle){const [pale,strong]=COLOURS[aisle]||COLOURS.Other;el.style.setProperty("--pale",pale);el.style.setProperty("--strong",strong);}
 function renderStaples(){
- $("staplesChips").innerHTML="";
- const staples=[...DATA.staples,...CATALOGUE.filter(c=>state.staples.includes(c.id)||state.favourites.includes(c.id)).map(c=>({name:c.name,aisle:c.aisle,catalogueId:c.id}))];
- const unique=[...new Map(staples.map(x=>[x.name.toLowerCase(),x])).values()];
- unique.forEach(x=>{const c=CATALOGUE.find(z=>z.id===x.catalogueId)||CATALOGUE.find(z=>norm(z.name)===norm(x.name));const b=document.createElement("button");b.className="staple-chip";b.textContent="+ "+x.name;b.addEventListener("click",()=>addItem(x.name,x.aisle,c?.produceId,c));$("staplesChips").append(b)});
+ const root=$("staplesChips");root.innerHTML="";
+ const all=[...DATA.staples,...CATALOGUE.filter(c=>state.staples.includes(c.id)||state.favourites.includes(c.id)).map(c=>({name:c.name,aisle:c.aisle,catalogueId:c.id}))];
+ const unique=[...new Map(all.map(x=>[norm(x.name),x])).values()];
+ AISLE_ORDER.forEach(aisle=>{const group=unique.filter(x=>x.aisle===aisle);if(!group.length)return;
+  const title=document.createElement("h3");title.textContent=aisle;const wrap=document.createElement("div");wrap.className="staples-chips";
+  group.forEach(x=>{const c=CATALOGUE.find(z=>z.id===x.catalogueId)||CATALOGUE.find(z=>norm(z.name)===norm(x.name));
+   const on=state.items.some(i=>!i.ticked&&(norm(i.name)===norm(x.name)||(c?.produceId&&i.produceId===c.produceId)));
+   const b=document.createElement("button");b.type="button";b.className="staple-chip";paint(b,aisle);b.textContent=(on?"✓ ":"+ ")+x.name;b.setAttribute("aria-pressed",String(on));
+   b.addEventListener("click",()=>addItem(x.name,x.aisle,c?.produceId,c));wrap.append(b)});
+  root.append(title,wrap);});
+}
+function findExact(text){const t=norm(text);for(const v of [t,t.replace(/s$/,""),t.replace(/es$/,"")]){const hit=CATALOGUE.find(c=>norm(c.name)===v)||CATALOGUE.find(c=>c.aliases.includes(v));if(hit)return hit;}return null;}
+function parseList(text){return text.split(/\n/).map(l=>l.replace(/^\s*\[[^\]]*\]\s*[^:]+:/,"")).join("\n").split(/[\n,;•]+/).map(l=>l.replace(/^\s*(?:[-*–·▪☐✓]+|\d+[.)](?=\s))\s*/,"").replace(/[.!]+$/,"").trim()).filter(Boolean).map(raw=>{
+ const bare=raw.replace(/^\d+\s*(?:x\s+|x(?=[a-z])|\s)/i,"");const exact=findExact(raw),cat=exact||findExact(bare);
+ return {cat,label:!exact&&bare!==raw?raw:(cat?.name||raw),aisle:cat?.aisle||"Other"};});}
+let pending=[];
+function resetPaste(){pending=[];$("pasteRows").innerHTML="";$("pasteGo").textContent="Check list";}
+function previewPaste(){
+ pending=parseList($("pasteText").value);const root=$("pasteRows");root.innerHTML="";
+ pending.forEach(p=>{p.keep=true;const row=document.createElement("div");row.className="paste-row";paint(row,p.aisle);
+  const label=document.createElement("label"),box=document.createElement("input");box.type="checkbox";box.checked=true;box.addEventListener("change",()=>{p.keep=box.checked;count()});label.append(box,document.createTextNode(p.label));
+  const sel=document.createElement("select");sel.setAttribute("aria-label","Aisle for "+p.label);AISLE_ORDER.forEach(a=>sel.add(new Option(a,a,false,a===p.aisle)));sel.addEventListener("change",()=>{p.aisle=sel.value;paint(row,p.aisle)});
+  row.append(label,sel);root.append(row);});
+ count();
+}
+function count(){const n=pending.filter(p=>p.keep).length;$("pasteGo").textContent=`Add ${n} item${n===1?"":"s"}`;}
+function submitPaste(){
+ if(!pending.length){previewPaste();return;}
+ const chosen=pending.filter(p=>p.keep);chosen.forEach(p=>addItem(p.label,p.aisle,p.cat?.produceId||null,p.cat,p.label));
+ $("pasteSheet").close();$("pasteText").value="";resetPaste();toast(`Pasted ${chosen.length} item${chosen.length===1?"":"s"}`);
 }
 function renderList(){
+ renderStaples();
  const remaining=state.items.filter(i=>!i.ticked).length,ticked=state.items.length-remaining;
  $("navBadge").textContent=remaining;$("navBadge").classList.toggle("hidden",!remaining);
  $("listSummary").textContent=state.items.length?`${remaining} left to grab · ${ticked} done`:"Your list is empty";
@@ -193,19 +222,19 @@ function renderList(){
  const active=state.items.filter(i=>!i.ticked),done=state.items.filter(i=>i.ticked);
  const sortItems=arr=>arr.sort((a,b)=>mode==="flat"?a.name.localeCompare(b.name):(()=>{const ai=SUBCATEGORY_ORDER[a.aisle]||[],as=ai.indexOf(a.subcategory),bs=ai.indexOf(b.subcategory);return (as<0?99:as)-(bs<0?99:bs)||a.name.localeCompare(b.name)})());
  const makeRow=item=>{
-  const row=document.createElement("div");row.className="list-row"+(item.ticked?" done-row":"");
+  const row=document.createElement("div");row.className="list-row"+(item.ticked?" done-row":"");paint(row,item.aisle);
   const b=document.createElement("button");b.className="list-item"+(item.ticked?" ticked":"");b.setAttribute("aria-pressed",String(item.ticked));
   const circle=document.createElement("span");circle.className="circle-check";circle.textContent="✓";
   const textWrap=document.createElement("span");textWrap.style.minWidth="0";const text=document.createElement("span");text.className="list-item-name";text.textContent=item.name;textWrap.append(text);
   if(item.quantity){const q=document.createElement("small");q.className="list-item-note";q.textContent=" · "+item.quantity+(item.unit?" "+item.unit:"");textWrap.append(q)}
   b.append(circle,textWrap);b.addEventListener("click",()=>{item.ticked=!item.ticked;save();renderList();renderSeason()});
   const edit=document.createElement("select");edit.className="row-aisle-select";edit.setAttribute("aria-label","Change aisle for "+item.name);AISLE_ORDER.forEach(a=>{const op=document.createElement("option");op.value=a;op.textContent=a;op.selected=a===item.aisle;edit.append(op)});edit.addEventListener("change",()=>editAisle(item,edit.value));
-  const fav=document.createElement("button");fav.className="row-fav"+(item.isFavourite?" active":"");fav.textContent="★";fav.setAttribute("aria-label",item.isFavourite?"Remove favourite":"Add favourite");fav.addEventListener("click",()=>{item.isFavourite=!item.isFavourite;const id=item.catalogueItemId;if(id){state.favourites=state.favourites.filter(x=>x!==id);if(item.isFavourite)state.favourites.push(id);}save();renderList();renderStaples()});
+  const fav=document.createElement("button");fav.className="row-fav"+(item.isFavourite?" active":"");fav.textContent="★";fav.setAttribute("aria-label",item.isFavourite?"Remove favourite":"Add favourite");fav.addEventListener("click",()=>{item.isFavourite=!item.isFavourite;const id=item.catalogueItemId;if(id){state.favourites=state.favourites.filter(x=>x!==id);if(item.isFavourite)state.favourites.push(id);}save();renderList()});
   const del=document.createElement("button");del.className="btn-remove-row";del.textContent="×";del.setAttribute("aria-label","Remove "+item.name);del.addEventListener("click",()=>{state.items=state.items.filter(x=>x.id!==item.id);save();renderList();renderSeason();toast("Removed "+item.name)});
   row.append(b,edit,fav,del);return row;
  };
  const groups=mode==="flat"?[{aisle:"All items",items:sortItems([...active])}]:AISLE_ORDER.map(aisle=>({aisle,items:sortItems(active.filter(i=>i.aisle===aisle))})).filter(g=>g.items.length);
- groups.forEach(g=>{if(!g.items.length)return;const group=document.createElement("section");group.className="aisle-card";const head=document.createElement("div");head.className="aisle-header";head.innerHTML=`<span>${g.aisle}</span><span>${g.items.length}</span>`;group.append(head);let last="";g.items.forEach(item=>{if(mode==="aisle"&&item.subcategory&&item.subcategory!==last){const sub=document.createElement("div");sub.className="list-subhead";sub.textContent=item.subcategory;group.append(sub);last=item.subcategory;}group.append(makeRow(item));});root.append(group);});
+ groups.forEach(g=>{if(!g.items.length)return;const group=document.createElement("section");group.className="aisle-card";paint(group,g.aisle);const head=document.createElement("div");head.className="aisle-header";head.innerHTML=`<span>${g.aisle}</span><span>${g.items.length}</span>`;group.append(head);let last="";g.items.forEach(item=>{if(mode==="aisle"&&item.subcategory&&item.subcategory!==last){const sub=document.createElement("div");sub.className="list-subhead";sub.textContent=item.subcategory;group.append(sub);last=item.subcategory;}group.append(makeRow(item));});root.append(group);});
  if(done.length){const section=document.createElement("section");section.className="done-section";const toggle=document.createElement("button");toggle.className="done-toggle";toggle.innerHTML=`<span>✓ Done · ${done.length}</span><span>Show / hide</span>`;const content=document.createElement("div");content.className="done-items";content.hidden=true;done.forEach(i=>content.append(makeRow(i)));toggle.addEventListener("click",()=>content.hidden=!content.hidden);section.append(toggle,content);root.append(section);}
 }
 function showScreen(id){
@@ -214,7 +243,11 @@ function showScreen(id){
  if(id==="guideScreen")renderGuide();if(id==="organicScreen")renderOrganic();if(id==="originsScreen")renderOrigins();if(id==="sourcesScreen")renderSources();
 }
 function init(){
- renderMonthPicker();renderSeason();renderGuide();renderOrganic();renderOrigins();renderSources();renderStaples();renderList();
+ renderMonthPicker();renderSeason();renderGuide();renderOrganic();renderOrigins();renderSources();renderList();
+ $("regularsBtn").addEventListener("click",()=>$("regularsSheet").showModal());
+ $("pasteBtn").addEventListener("click",()=>$("pasteSheet").showModal());
+ $("pasteText").addEventListener("input",resetPaste);
+ $("pasteGo").addEventListener("click",submitPaste);
  document.querySelectorAll(".nav-tab").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.screen)));
  document.querySelector("[data-home]").addEventListener("click",e=>{e.preventDefault();showScreen("seasonScreen")});
  document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.screen)));

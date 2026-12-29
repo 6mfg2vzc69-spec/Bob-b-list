@@ -65,7 +65,11 @@
     <div class="autocomplete-wrap"><input id="quickAddInput" type="text" placeholder="Add milk, sourdough, olive oil…" aria-label="Add a grocery item" aria-autocomplete="list" aria-controls="suggestionList" aria-expanded="false" required><div id="suggestionList" class="suggestion-list" role="listbox" hidden></div></div>
     <select id="quickAddAisle" aria-label="Choose aisle"><option value="">Auto aisle</option><option>Fresh Produce</option><option>Bakery</option><option>Chilled & Dairy</option><option>Meat & Fish</option><option>Freezer</option><option>Cupboard</option><option>Drinks</option><option>Household</option><option>Other</option></select><button type="submit" class="btn-primary">Add</button>
   </form>
-  <div class="staples-bank"><div class="section-heading"><div><p class="eyebrow">THE REGULARS</p><h2>Weekly staples</h2></div><small>Tap to add</small></div><div id="staplesChips" class="staples-chips"></div></div>
+  <div class="list-actions"><button id="regularsBtn" type="button">★ Regulars</button><button id="pasteBtn" type="button">Paste list</button></div>
+  <dialog id="regularsSheet" class="sheet"><div class="sheet-head"><h2>Regulars</h2><form method="dialog"><button>Done</button></form></div><div id="staplesChips"></div></dialog>
+  <dialog id="pasteSheet" class="sheet"><div class="sheet-head"><h2>Paste list</h2><form method="dialog"><button>Close</button></form></div>
+    <textarea id="pasteText" rows="6" aria-label="Paste your list" placeholder="Paste a message here: one item per line, or separated by commas"></textarea>
+    <div id="pasteRows"></div><button id="pasteGo" type="button" class="btn-primary">Check list</button></dialog>
   <div class="list-meta-bar"><span id="listSummary" class="count-label">Your list is empty</span><div class="list-tools"><select id="listViewMode" aria-label="Shopping list view"><option value="aisle">Aisle view</option><option value="flat">Flat list</option></select><button id="clearTickedBtn" class="text-btn hidden">Clear ticked</button></div></div>
   <div id="listGroups" class="list-groups"></div>
 </section>
