@@ -1,4 +1,4 @@
-# Bob’s List — v2026.12.29-4
+# Bob’s List — v2026.12.29-5
 
 UK seasonal produce intelligence + practical grocery shopping list. Installable PWA.
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = "bobs-list-v2026.12.29-4";
+const CACHE_NAME = "bobs-list-v2026.12.29-5";
 
 // Core shell — install must succeed even if a non-critical asset fails.
 const CORE_ASSETS = [

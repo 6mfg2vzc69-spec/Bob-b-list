@@ -1368,3 +1368,6 @@ dialog.sheet::backdrop{
 .more-menu button{display:flex;gap:12px;align-items:center;text-align:left;padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--paper);color:var(--ink)}
 .more-menu small{display:block;color:var(--muted);font-size:.72rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.tile:active{transform:none}}
+
+.data-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.data-actions button{flex:1;min-height:44px;border:1px solid #e3daee;border-radius:12px;background:var(--paper);color:var(--purple-dark);font-size:.75rem;font-weight:700}

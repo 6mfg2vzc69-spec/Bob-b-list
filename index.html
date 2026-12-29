@@ -207,8 +207,18 @@
       <button type="button" data-screen="sourcesScreen"><span>📄</span><span><b>Evidence</b><small>Sources and their limits</small></span></button>
     </div>
     <div class="method-note">
+      <strong>Share and back up your list</strong>
+      <div class="data-actions">
+        <button id="shareListBtn" type="button">Send list</button>
+        <button id="exportBtn" type="button">Save backup</button>
+        <button id="importBtn" type="button">Import file</button>
+      </div>
+      <input id="importFile" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+      <p>Send list shares what’s left to buy as plain text. A backup also keeps aisles and ticks. Importing adds to your list and never deletes from it.</p>
+    </div>
+    <div class="method-note">
       <strong>Version <span id="appVersion"></span></strong>
-      <p>New: tile shopping list, Grid and List views, simpler navigation, compact header.</p>
+      <p>New: send, back up and import your list.</p>
       <button id="updateBtn" class="text-btn" type="button">Check for update</button>
     </div>
   </section>

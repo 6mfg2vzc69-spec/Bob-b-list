@@ -14,7 +14,7 @@
   let search = "";
   let originSearch = "";
 
-  const APP_VERSION = "2026.12.29-4";
+  const APP_VERSION = "2026.12.29-5";
   const KEY = "bobs_list_state_v4";
   const AISLE_ORDER = [
     "Fresh Produce", "Bakery", "Chilled & Dairy", "Meat & Fish",
@@ -1196,7 +1196,90 @@
     if (id === "sourcesScreen") renderSources();
   }
 
+  async function shareList() {
+    const text = state.items.filter((i) => !i.ticked).map((i) => i.name).join("\n");
+    if (!text) return toast("Nothing left to send");
+    try {
+      if (navigator.share) await navigator.share({ text });
+      else {
+        await navigator.clipboard.writeText(text);
+        toast("List copied");
+      }
+    } catch (e) {
+      if (e.name !== "AbortError") toast("Could not send the list");
+    }
+  }
+
+  async function exportList() {
+    if (!state.items.length) return toast("Your list is empty");
+    const data = {
+      app: "bobs-list",
+      format: 1,
+      items: state.items.map(({ name, aisle, ticked }) => ({ name, aisle, ticked }))
+    };
+    const file = new File(
+      [JSON.stringify(data, null, 2)],
+      `bobs-list-${new Date().toISOString().slice(0, 10)}.json`,
+      { type: "application/json" }
+    );
+    if (navigator.canShare?.({ files: [file] })) {
+      try {
+        return await navigator.share({ files: [file] });
+      } catch (e) {
+        if (e.name === "AbortError") return;
+      }
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(file);
+    a.download = file.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  async function importList(file) {
+    if (file.size > 200000) return toast("That file is too large");
+    const text = await file.text();
+    let data = null;
+    try {
+      data = JSON.parse(text);
+    } catch (_) {
+      if (/\.json$/i.test(file.name)) return toast("That backup is damaged");
+    }
+    if (!data) {
+      // Plain text: review it in the paste sheet before adding
+      showScreen("listScreen");
+      resetPaste();
+      $("pasteText").value = text;
+      $("pasteSheet").showModal();
+      previewPaste();
+      return;
+    }
+    if (data.app !== "bobs-list" || !Array.isArray(data.items)) return toast("Not a Bob’s List backup");
+    let added = 0;
+    data.items.slice(0, 500).forEach((x) => {
+      const name = typeof x?.name === "string" ? x.name.trim().slice(0, 80) : "";
+      if (!name) return;
+      const cat = findExact(name);
+      if (findExistingItem(name, cat?.produceId, cat)) return;
+      addItem(name, AISLE_ORDER.includes(x.aisle) ? x.aisle : cat?.aisle || "Other", cat?.produceId || null, cat, name);
+      if (x.ticked) state.items[state.items.length - 1].ticked = true;
+      added++;
+    });
+    save();
+    renderList();
+    renderSeason();
+    toast(`Imported ${added} new item${added === 1 ? "" : "s"}`);
+  }
+
   function init() {
+    $("shareListBtn").addEventListener("click", shareList);
+    $("exportBtn").addEventListener("click", exportList);
+    $("importBtn").addEventListener("click", () => $("importFile").click());
+    $("importFile").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (file) await importList(file).catch(() => toast("Could not read that file"));
+    });
     renderMonthPicker();
     renderSeason();
     renderGuide();
