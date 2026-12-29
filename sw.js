@@ -1,12 +1,14 @@
-const CACHE_NAME = "bobs-list-v2026.12.29-3";
+// Bump VERSION here and ?v= in index.html whenever any asset (incl. data.js) changes.
+const CACHE_NAME = "bobs-list-v2026.12.29-4";
+const VERSION = "4";
 
 // Core shell — install must succeed even if a non-critical asset fails.
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./data.js",
-  "./app.js",
+  `./styles.css?v=${VERSION}`,
+  `./data.js?v=${VERSION}`,
+  `./app.js?v=${VERSION}`,
   "./manifest.json"
 ];
 
@@ -22,7 +24,8 @@ self.addEventListener("install", (event) => {
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       // Core assets: fail install if these cannot be cached.
-      await cache.addAll(CORE_ASSETS);
+      // cache: "reload" skips the HTTP cache, so no stale files get precached.
+      await cache.addAll(CORE_ASSETS.map((url) => new Request(url, { cache: "reload" })));
       // Icons: best-effort; missing icons must not abort install.
       await Promise.all(
         ICON_ASSETS.map((url) =>
@@ -51,10 +54,10 @@ self.addEventListener("activate", (event) => {
 });
 
 async function offlineShell() {
+  const cache = await caches.open(CACHE_NAME);
   return (
-    (await caches.match("./index.html")) ||
-    (await caches.match("./")) ||
-    (await caches.match("/index.html")) ||
+    (await cache.match("./index.html")) ||
+    (await cache.match("./")) ||
     Response.error()
   );
 }
@@ -66,35 +69,18 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // HTML navigation: network first, then any matching cache entry, then shell.
+  // Navigation: network first, precached shell offline. The shell is never
+  // overwritten at runtime, so offline HTML always matches its assets.
   if (request.mode === "navigate") {
-    event.respondWith(
-      (async () => {
-        try {
-          const response = await fetch(request);
-          if (response.ok) {
-            const cache = await caches.open(CACHE_NAME);
-            // Store under both the request URL and the canonical shell keys.
-            cache.put(request, response.clone());
-            cache.put("./", response.clone());
-            cache.put("./index.html", response.clone());
-          }
-          return response;
-        } catch (_) {
-          return (
-            (await caches.match(request)) ||
-            (await offlineShell())
-          );
-        }
-      })()
-    );
+    event.respondWith(fetch(request).catch(offlineShell));
     return;
   }
 
   // Static assets: cache first, network fallback, then nothing.
   event.respondWith(
     (async () => {
-      const cached = await caches.match(request);
+      const current = await caches.open(CACHE_NAME);
+      const cached = await current.match(request);
       if (cached) return cached;
       try {
         const response = await fetch(request);

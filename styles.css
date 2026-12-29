@@ -1020,8 +1020,7 @@ dialog.sheet::backdrop{
   gap:9px;
 }
 
-.list-tools select,
-.row-aisle-select{
+.list-tools select{
   border:1px solid var(--line);
   background:var(--paper);
   border-radius:8px;
@@ -1117,26 +1116,6 @@ dialog.sheet::backdrop{
   color:var(--muted);
   display:block;
 }
-
-.btn-remove-row{
-  border:0;
-  background:none;
-  color:#a58d7f;
-  padding:7px 9px;
-  font-size:1rem;
-}
-
-.row-aisle-select{max-width:110px}
-
-.row-fav{
-  border:0;
-  background:none;
-  color:#b3a48a;
-  font-size:1rem;
-  padding:6px;
-}
-
-.row-fav.active{color:#b77b9a}
 
 .list-row.done-row{opacity:.62}
 
@@ -1321,4 +1300,50 @@ dialog.sheet::backdrop{
   .btn-add-item:hover{
     transform:translateY(-1px);
   }
+}
+
+/* v4: touch targets, iOS focus zoom, in-flow suggestions, edit sheet */
+input,
+.search-wrap input,
+.autocomplete-wrap input,
+#pasteText,
+select,
+.month-select,
+.quick-add-card select,
+.paste-row select,
+.list-tools select{font-size:16px}
+.month-select{max-width:145px}
+
+.filter-pill,.btn-hide,.source-shortcut,.btn-add-item,.text-btn,
+.list-actions button,.sheet-head button,.staple-chip,.list-item,
+.list-tools select,.quick-add-card select,.btn-primary,.paste-row select{min-height:44px}
+.btn-add-item{width:44px;height:44px}
+
+.quick-add-card{align-items:start}
+.suggestion-list{position:static;margin-top:6px;max-height:264px}
+.suggestion-option{min-height:44px}
+
+.row-more{
+  width:44px;height:44px;flex:0 0 auto;
+  border:0;background:none;color:var(--muted);font-size:1.3rem;
+}
+.fav-mark{color:#a05a7c}
+
+.item-edit{
+  display:grid;gap:10px;
+  padding:14px 18px calc(20px + env(safe-area-inset-bottom));
+}
+.item-edit label{font-size:.8rem;font-weight:700}
+.item-edit select,.item-edit button{
+  min-height:48px;width:100%;
+  border:1px solid var(--line);border-radius:12px;
+  background:var(--paper);color:var(--ink);padding:0 12px;font-weight:700;
+}
+.item-edit .danger{color:#9b2c2c}
+
+@media(max-width:360px){
+  .app-header{padding-left:10px;padding-right:10px}
+  .brand-subtitle{display:none}
+  .header-actions{gap:2px}
+  .month-select{max-width:124px;padding-left:10px}
 }
