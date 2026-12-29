@@ -12,7 +12,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="stylesheet" href="./styles.css?v=4">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <div class="app-shell">
@@ -25,7 +25,6 @@
     </span>
   </a>
   <div class="header-actions">
-    <button class="source-shortcut" type="button" data-screen="sourcesScreen">Evidence</button>
     <label class="month-control">
       <span class="sr-only">Choose month</span>
       <select id="monthSelect" class="month-select"></select>
@@ -150,29 +149,28 @@
       <h1>My shopping list</h1>
       <p>Add seasonal produce or your regular staples. Tick things off as you shop.</p>
     </div>
-    <form id="quickAddForm" class="quick-add-card" autocomplete="off">
-      <div class="autocomplete-wrap">
-        <input id="quickAddInput" type="text" placeholder="Add milk, sourdough, olive oil…" aria-label="Add a grocery item" role="combobox" enterkeyhint="done" aria-autocomplete="list" aria-controls="suggestionList" aria-expanded="false" required>
-        <div id="suggestionList" class="suggestion-list" role="listbox" hidden></div>
+    <div class="list-bar">
+      <button id="openAddBtn" type="button" class="btn-primary">+ Add</button>
+      <div class="view-toggle" role="group" aria-label="List layout">
+        <button type="button" data-view="grid">Grid</button><button type="button" data-view="list">List</button>
       </div>
-      <select id="quickAddAisle" aria-label="Choose aisle">
-        <option value="">Auto aisle</option>
-        <option>Fresh Produce</option>
-        <option>Bakery</option>
-        <option>Chilled &amp; Dairy</option>
-        <option>Meat &amp; Fish</option>
-        <option>Freezer</option>
-        <option>Cupboard</option>
-        <option>Drinks</option>
-        <option>Household</option>
-        <option>Other</option>
-      </select>
-      <button type="submit" class="btn-primary">Add</button>
-    </form>
+    </div>
     <div class="list-actions">
       <button id="regularsBtn" type="button">★ Regulars</button>
       <button id="pasteBtn" type="button">Paste list</button>
     </div>
+    <dialog id="addSheet" class="sheet">
+      <div class="sheet-head"><h2>Add to list</h2><form method="dialog"><button type="submit">Done</button></form></div>
+      <form id="quickAddForm" autocomplete="off">
+        <div class="autocomplete-wrap">
+          <input id="quickAddInput" type="text" placeholder="Search or type any item" aria-label="Add a grocery item" aria-controls="suggestionList" aria-expanded="false">
+          <div id="suggestionList" class="suggestion-list" role="listbox" hidden></div>
+        </div>
+        <input id="quickAddAisle" type="hidden" value="">
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+      <p id="addStatus" role="status"></p>
+    </dialog>
 
     <dialog id="regularsSheet" class="sheet">
       <div class="sheet-head">
@@ -192,30 +190,27 @@
       <button id="pasteGo" type="button" class="btn-primary">Check list</button>
     </dialog>
 
-    <dialog id="itemSheet" class="sheet" aria-labelledby="itemSheetTitle">
-      <div class="sheet-head">
-        <h2 id="itemSheetTitle">Item</h2>
-        <form method="dialog"><button type="submit">Done</button></form>
-      </div>
-      <div class="item-edit">
-        <label for="itemAisle">Aisle</label>
-        <select id="itemAisle"></select>
-        <button id="itemFavBtn" type="button"></button>
-        <button id="itemRemoveBtn" type="button" class="danger">Remove from list</button>
-      </div>
-    </dialog>
-
     <div class="list-meta-bar">
       <span id="listSummary" class="count-label">Your list is empty</span>
-      <div class="list-tools">
-        <select id="listViewMode" aria-label="Shopping list view">
-          <option value="aisle">Aisle view</option>
-          <option value="flat">Flat list</option>
-        </select>
-        <button id="clearTickedBtn" class="text-btn hidden" type="button">Clear ticked</button>
-      </div>
+      <button id="clearTickedBtn" class="text-btn hidden" type="button">Clear ticked</button>
     </div>
     <div id="listGroups" class="list-groups"></div>
+  </section>
+
+  <section id="moreScreen" class="screen">
+    <div class="page-intro compact"><h1>More</h1></div>
+    <div class="more-menu">
+      <!-- Add new More entries here -->
+      <button type="button" data-screen="guideScreen"><span>🗓</span><span><b>Monthly guide</b><small>What’s in season, month by month</small></span></button>
+      <button type="button" data-screen="organicScreen"><span>🌱</span><span><b>Organic priorities</b><small>Where to spend on organic</small></span></button>
+      <button type="button" data-screen="originsScreen"><span>🌍</span><span><b>Origins</b><small>Where produce comes from</small></span></button>
+      <button type="button" data-screen="sourcesScreen"><span>📄</span><span><b>Evidence</b><small>Sources and their limits</small></span></button>
+    </div>
+    <div class="method-note">
+      <strong>Version <span id="appVersion"></span></strong>
+      <p>New: tile shopping list, Grid and List views, simpler navigation, compact header.</p>
+      <button id="updateBtn" class="text-btn" type="button">Check for update</button>
+    </div>
   </section>
 
   <!-- SOURCES -->
@@ -235,18 +230,16 @@
 
 <nav class="bottom-nav" aria-label="Primary navigation">
   <button class="nav-tab active" data-screen="seasonScreen" type="button"><span>🍊</span><small>Season</small></button>
-  <button class="nav-tab" data-screen="guideScreen" type="button"><span>🗓</span><small>Guide</small></button>
-  <button class="nav-tab" data-screen="organicScreen" type="button"><span>🌱</span><small>Organic</small></button>
-  <button class="nav-tab" data-screen="originsScreen" type="button"><span>🌍</span><small>Origins</small></button>
   <button class="nav-tab" data-screen="listScreen" type="button">
     <span class="nav-icon-wrap">🧺<i id="navBadge" class="nav-badge hidden">0</i></span>
     <small>My list</small>
   </button>
+  <button class="nav-tab" data-screen="moreScreen" type="button"><span>☰</span><small>More</small></button>
 </nav>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="./data.js?v=4"></script>
-<script src="./app.js?v=4"></script>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
@@ -254,10 +247,7 @@
     });
     // Prompt a refresh when a new SW takes control (cache rollover).
     let refreshing = false;
-    // A first visit also fires controllerchange; only reload for real updates.
-    let hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (!hadController) { hadController = true; return; }
       if (refreshing) return;
       refreshing = true;
       const t = document.getElementById("toast");

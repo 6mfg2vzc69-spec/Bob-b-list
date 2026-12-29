@@ -4,17 +4,6 @@ UK seasonal produce intelligence + practical grocery shopping list. Installable 
 
 ## What’s in this release
 
-### v4
-- Quick add files known items in the right aisle and keeps what you typed; Enter only takes a suggestion you have highlighted.
-- Suggestions no longer cover the Add button.
-- One catalogue entry per product; saved lists are migrated.
-- List rows have one edit button (aisle, favourite, remove).
-- Open produce cards and the Done section stay open.
-- 44px touch targets, 16px form controls, source names on cards.
-- No reload on first visit; assets are versioned.
-
-**Releasing:** when any asset changes, including `data.js`, bump `?v=` in `index.html`, and `VERSION` and `CACHE_NAME` in `sw.js`.
-
 ### Fixes from senior review (v3)
 - **Service worker** — navigation offline fallback tries matching the request, then `./index.html`, then `./`; core assets are required on install, icons are best-effort; cache name `bobs-list-v2026.12.29-3`; `controllerchange` toast + reload on update.
 - **Nav active state** — Evidence (`sourcesScreen`) no longer leaves a stale bottom-tab highlighted; single `data-screen` listener.

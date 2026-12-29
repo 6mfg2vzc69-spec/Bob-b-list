@@ -13,10 +13,8 @@
   let filter = "all";
   let search = "";
   let originSearch = "";
-  let doneOpen = false;
-  let editingId = null;
-  const openCards = new Set();
 
+  const APP_VERSION = "2026.12.29-4";
   const KEY = "bobs_list_state_v4";
   const AISLE_ORDER = [
     "Fresh Produce", "Bakery", "Chilled & Dairy", "Meat & Fish",
@@ -73,7 +71,6 @@
         } else if (val.origin && months[k].origin && !months[k].origin.includes(val.origin)) {
           months[k] = {
             ...months[k],
-            altUnverified: val.verification ? val.origin : months[k].altUnverified,
             origin: months[k].origin + "; also listed: " + val.origin + (val.verification ? " (unverified)" : "")
           };
         }
@@ -109,7 +106,8 @@
     hiddenIds: Array.isArray(saved.hiddenIds) ? saved.hiddenIds : [],
     aisleMap: saved.aisleMap || {},
     favourites: Array.isArray(saved.favourites) ? saved.favourites : [],
-    staples: Array.isArray(saved.staples) ? saved.staples : []
+    staples: Array.isArray(saved.staples) ? saved.staples : [],
+    view: saved.view === "list" ? "list" : "grid"
   };
 
   // ---- Helpers ----
@@ -122,6 +120,7 @@
 
   let toastTimer = null;
   const toast = (msg) => {
+    if ($("addStatus")) $("addStatus").textContent = msg;
     const t = $("toast");
     if (!t) return;
     t.textContent = msg;
@@ -168,7 +167,6 @@
     ["avocados","Avocados","Fresh Produce","Fruit",["avocado"]],
     ["fresh-basil","Fresh Basil","Fresh Produce","Herbs",["basil"]],
     ["fresh-coriander","Fresh Coriander","Fresh Produce","Herbs",["coriander","cilantro"]],
-    ["bread","Bread","Bakery","Bread",["loaf","loaf of bread"]],
     ["white-bread","White Bread","Bakery","Bread",["loaf of white bread"]],
     ["wholemeal-bread","Wholemeal Bread","Bakery","Bread",["wholemeal loaf"]],
     ["bagels","Bagels","Bakery","Bread",["bagel"]],
@@ -233,82 +231,65 @@
     ["toothpaste","Toothpaste","Household","Personal Care",[]]
   ];
 
-  const singular = (s) => norm(s).replace(/ies$/, "y").replace(/oes$/, "o").replace(/s$/, "");
-
-  function stapleSubcategory(x) {
-    if (x.aisle === "Bakery") return "Bread";
-    if (x.aisle === "Cupboard") return /tomato/i.test(x.name) ? "Tinned & Jarred" : "Oils & Condiments";
-    if (/milk|cream$/i.test(x.name)) return "Milk & Cream";
-    if (/yoghurt/i.test(x.name)) return "Yoghurt";
-    if (/egg/i.test(x.name)) return "Eggs";
-    if (/butter/i.test(x.name)) return "Butter & Spreads";
-    return "Chilled Foods";
-  }
-
-  // Retired catalogue ids -> the entry that replaced them (for saved state)
-  const ID_ALIAS = {};
-
   function makeCatalogue() {
     const map = new Map();
-    const byName = new Map();
-    const add = (id, name, aisle, subcategory, aliases = [], produceId = null) => {
-      const hit = map.get(id) || byName.get(singular(name));
-      if (hit) {
-        if (hit.id !== id) ID_ALIAS[id] = hit.id;
-        hit.aliases = [...new Set([...hit.aliases, norm(name), ...aliases.map(norm)])];
-        // Curated entries know the right shelf better than the produce heuristic
-        if (hit.produceId && !produceId) hit.subcategory = subcategory;
-        return;
-      }
-      const entry = {
+    const add = (id, name, aisle, subcategory, aliases = [], produceId = null, isStaple = false) => {
+      if (map.has(id)) return;
+      map.set(id, {
         id,
         name,
         aisle,
         subcategory,
-        aliases: [...new Set([norm(name), ...aliases.map(norm)])],
-        produceId
-      };
-      map.set(id, entry);
-      byName.set(singular(name), entry);
+        aliases: [name.toLowerCase(), ...aliases].map(norm),
+        produceId,
+        isStaple
+      });
     };
 
     PRODUCE.forEach((p) =>
-      add(p.id, p.name, "Fresh Produce", isVeg(p) ? "Vegetables" : "Fruit",
-        [singular(p.name), ...(p.altNames || [])], p.id)
+      add(
+        p.id,
+        p.name,
+        "Fresh Produce",
+        isVeg(p) ? "Vegetables" : "Fruit",
+        [p.name.toLowerCase().replace(/s$/, ""), ...(p.altNames || [])],
+        p.id,
+        false
+      )
     );
+
+    STAPLES.forEach((x, i) =>
+      add(
+        "staple-" + i,
+        x.name,
+        x.aisle,
+        x.aisle === "Bakery" ? "Bread" : x.aisle === "Cupboard" ? "Oils & Condiments" : "Chilled Foods",
+        [],
+        null,
+        true
+      )
+    );
+
     EXTRA_CATALOGUE.forEach((x) => add(x[0], x[1], x[2], x[3], x[4]));
-    STAPLES.forEach((x, i) => add("staple-" + i, x.name, x.aisle, stapleSubcategory(x)));
     return [...map.values()];
   }
 
   const CATALOGUE = makeCatalogue();
 
-  const aliasId = (id) => ID_ALIAS[id] || id;
-  state.favourites = [...new Set(state.favourites.map(aliasId))];
-  state.staples = [...new Set(state.staples.map(aliasId))];
-  Object.keys(ID_ALIAS).forEach((old) => {
-    if (state.aisleMap[old]) state.aisleMap[ID_ALIAS[old]] ||= state.aisleMap[old];
-  });
-
   // Normalise persisted items against current catalogue
   state.items = state.items
     .map((i) => (DUPES[i.produceId] ? { ...i, produceId: DUPES[i.produceId] } : i))
     .map((i) => {
-      const savedId = aliasId(i.catalogueItemId);
       const cat =
         CATALOGUE.find((c) => c.produceId && c.produceId === i.produceId) ||
-        CATALOGUE.find((c) => c.id === savedId) ||
-        findExact(i.name);
-      const key = cat?.id || norm(i.name);
-      const mapped = state.aisleMap[key];
-      // Repairs items the old quick-add wrongly filed under "Other"
-      const keep = AISLE_ORDER.includes(i.aisle) && !(i.aisle === "Other" && cat);
+        CATALOGUE.find((c) => norm(c.name) === norm(i.name));
+      const key = cat?.id || i.catalogueItemId || norm(i.name);
+      const mappedAisle = key && state.aisleMap[key];
       return {
         ...i,
-        aisle: mapped || (keep ? i.aisle : cat?.aisle || "Other"),
-        subcategory: cat?.subcategory || i.subcategory || "Uncategorised",
-        produceId: i.produceId || cat?.produceId || null,
-        catalogueItemId: cat?.id || null,
+        aisle: mappedAisle || (AISLE_ORDER.includes(i.aisle) ? i.aisle : cat?.aisle || "Other"),
+        subcategory: i.subcategory || cat?.subcategory || "Uncategorised",
+        catalogueItemId: i.catalogueItemId || cat?.id || null,
         isFavourite: !!i.isFavourite
       };
     });
@@ -393,16 +374,6 @@
     toast("Added " + (cat?.name || name));
   }
 
-  function editAisle(item, value) {
-    item.aisle = value;
-    if (!item.subcategory) item.subcategory = "Uncategorised";
-    // Persist override so re-adds / migration respect the user's aisle choice.
-    const key = item.catalogueItemId || item.produceId || norm(item.name);
-    if (key) state.aisleMap[key] = value;
-    save();
-    renderList();
-  }
-
   function hideProduce(id) {
     if (!state.hiddenIds.includes(id)) {
       state.hiddenIds.push(id);
@@ -433,7 +404,9 @@
 
   function suggestionsFor(query) {
     const q = norm(query);
-    if (!q) return [];
+    const boost = (c) =>
+      c.isStaple || PRODUCE.find((p) => p.id === c.produceId)?.months?.[monthNow] ? 0.5 : 0;
+    if (!q) return CATALOGUE.filter(boost).sort((a, b) => a.isStaple - b.isStaple).slice(0, 40);
     return CATALOGUE.map((c) => {
       const names = [c.name, ...c.aliases];
       let score = 99;
@@ -444,7 +417,7 @@
         else if (q.length >= 4) score = Math.min(score, fuzzyScore(q, n) + 8);
       });
       if (state.favourites.includes(c.id)) score -= 0.25;
-      return { c, score };
+      return { c, score: score - boost(c) };
     })
       .filter((x) => x.score < 20)
       .sort((a, b) => a.score - b.score || a.c.name.localeCompare(b.c.name))
@@ -452,83 +425,40 @@
       .map((x) => x.c);
   }
 
-  let suggestionIndex = -1;
-
-  function closeSuggestions() {
-    const box = $("suggestionList");
-    if (box) box.hidden = true;
-    suggestionIndex = -1;
-    $("quickAddInput")?.setAttribute("aria-expanded", "false");
-    $("quickAddInput")?.removeAttribute("aria-activedescendant");
-  }
-
-  function highlight(options) {
-    options.forEach((o, i) => {
-      o.classList.toggle("active", i === suggestionIndex);
-      o.setAttribute("aria-selected", String(i === suggestionIndex));
-    });
-    const hit = options[suggestionIndex];
-    if (hit) {
-      $("quickAddInput").setAttribute("aria-activedescendant", hit.id);
-      hit.scrollIntoView({ block: "nearest" });
-    }
-  }
-
   function renderSuggestions() {
     const input = $("quickAddInput");
     const box = $("suggestionList");
     if (!input || !box) return;
-    const typed = input.value.trim();
-    const items = suggestionsFor(typed);
-    closeSuggestions();
+    const items = suggestionsFor(input.value);
     box.textContent = "";
-    if (!typed) return;
-
-    const option = (name, meta, onPick) => {
+    if (!items.length) {
+      box.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      return;
+    }
+    items.forEach((c) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.id = "suggestion-" + box.children.length;
       b.className = "suggestion-option";
       b.setAttribute("role", "option");
-      b.setAttribute("aria-selected", "false");
       const n = document.createElement("span");
       n.className = "suggestion-name";
-      n.textContent = name;
+      n.textContent = c.name;
       const m = document.createElement("span");
       m.className = "suggestion-meta";
-      m.textContent = meta;
+      m.textContent = c.aisle + " · " + c.subcategory;
       b.append(n, m);
-      b.addEventListener("click", onPick);
+      b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        addItem(c.name, $("quickAddAisle").value || c.aisle, c.produceId, c);
+        input.value = "";
+        renderSuggestions();
+        input.focus();
+      });
       box.append(b);
-    };
-
-    if (!items.some((c) => norm(c.name) === norm(typed))) {
-      option(`Add “${typed}”`, "As typed", () => submitQuickAdd());
-    }
-    items.forEach((c) =>
-      option(c.name, c.aisle + " · " + c.subcategory, () => {
-        addItem(c.name, $("quickAddAisle").value, c.produceId, c);
-        resetQuickAdd();
-      })
-    );
+    });
     box.hidden = false;
     input.setAttribute("aria-expanded", "true");
-  }
-
-  function resetQuickAdd() {
-    $("quickAddInput").value = "";
-    $("quickAddAisle").value = "";
-    closeSuggestions();
-  }
-
-  function submitQuickAdd() {
-    const typed = $("quickAddInput")?.value.trim();
-    if (!typed) return;
-    const cat = findExact(typed);
-    const exactName = cat && singular(cat.name) === singular(typed);
-    const label = exactName ? cat.name : typed.charAt(0).toUpperCase() + typed.slice(1);
-    addItem(label, $("quickAddAisle").value, cat?.produceId || null, cat, label);
-    resetQuickAdd();
   }
 
   // ---- Emoji / colour helpers ----
@@ -609,21 +539,15 @@
     return hit ? hit[1] : [35, 40];
   }
 
-  const sourceName = (id) => {
-    const s = SOURCES.find((x) => x.id === id);
-    return s ? `${s.organisation}, “${s.title}”` : id;
-  };
-
   // ---- Produce card (safe DOM) ----
   function card(p) {
     const m = p.months?.[viewedMonth];
     const priority = p.organicPriority === "high";
-    const alt = m?.altUnverified;
-    const unverified = !!(m?.verification || alt);
+    const unverified = !!(m?.verification);
     const on = state.items.some((i) => i.produceId === p.id && !i.ticked);
 
     const el = document.createElement("article");
-    el.className = "produce-card" + (openCards.has(p.id) ? " is-open" : "");
+    el.className = "produce-card";
     const [hue, sat] = hueOf(p);
     el.style.setProperty("--tint", `hsl(${hue} ${sat}% 93%)`);
     el.style.setProperty("--edge", `hsl(${hue} ${sat}% 79%)`);
@@ -639,7 +563,7 @@
     const more = document.createElement("button");
     more.type = "button";
     more.className = "card-main";
-    more.setAttribute("aria-expanded", String(openCards.has(p.id)));
+    more.setAttribute("aria-expanded", "false");
 
     const h = document.createElement("span");
     h.className = "item-title";
@@ -648,8 +572,7 @@
     const origin = document.createElement("span");
     origin.className = "origin-cue";
     const originText = (m?.origin || "See origin notes").split(" — ")[0];
-    origin.textContent =
-      originText + (alt ? ` · also listed: ${alt} (unverified)` : unverified ? " · unverified" : "");
+    origin.textContent = originText + (unverified ? " · unverified" : "");
 
     const tags = document.createElement("span");
     tags.className = "badge-row";
@@ -679,21 +602,19 @@
 
     const cue = document.createElement("span");
     cue.className = "details-cue";
-    cue.textContent = openCards.has(p.id) ? "Tap to close" : "Tap for details";
+    cue.textContent = "Tap for details";
 
     more.append(h, origin, tags, cue);
     more.setAttribute("aria-label", p.name + " — tap for details");
 
     const add = document.createElement("button");
     add.type = "button";
-    add.dataset.addId = p.id;
     add.className = "btn-add-item" + (on ? " in-list" : "");
     add.textContent = on ? "✓" : "+";
     add.setAttribute("aria-label", (on ? "On your list: " : "Add to list: ") + p.name);
     add.addEventListener("click", (e) => {
       e.stopPropagation();
-      addItem(p.name, "", p.id);
-      document.querySelector(`[data-add-id="${p.id}"]`)?.focus({ preventScroll: true });
+      addItem(p.name, "Fresh Produce", p.id);
     });
 
     row.append(icon, more, add);
@@ -704,7 +625,7 @@
 
     const lines = [
       ["Season", m?.origin || "No UK season listed for this month"],
-      ["Evidence confidence", unverified ? (alt ? "Low for the additional origin (unverified draft lead)" : "Low for this month’s origin (unverified draft lead)") : p.evidenceConfidence || "Not recorded"],
+      ["Evidence confidence", unverified ? "Low for this month’s origin (unverified draft lead)" : p.evidenceConfidence || "Not recorded"],
       ["UK import partners", (p.commonUkImportOrigins || []).join(", ") || "Not recorded"],
       ["Notes", p.notes || "None"],
       ["Organic priority", organicLabel(p)],
@@ -712,7 +633,7 @@
       ["Origin evidence", p.originEvidenceType || "No product-specific import ranking in this release."],
       ["Handling", p.skinHandlingNote || "Wash produce before preparation and follow normal food-hygiene practice."],
       ["Evidence note", p.evidenceNote || "No additional evidence note recorded."],
-      ["Sources", (p.sourceIds || []).map(sourceName).join("; ") || "Not recorded"]
+      ["Sources", (p.sourceIds || []).join(", ") || "Not recorded"]
     ];
 
     lines.forEach(([k, v]) => {
@@ -740,8 +661,6 @@
     more.setAttribute("aria-controls", detail.id);
     more.addEventListener("click", () => {
       const open = el.classList.toggle("is-open");
-      if (open) openCards.add(p.id);
-      else openCards.delete(p.id);
       more.setAttribute("aria-expanded", String(open));
       cue.textContent = open ? "Tap to close" : "Tap for details";
       more.setAttribute("aria-label", p.name + (open ? " — tap to close details" : " — tap for details"));
@@ -1032,7 +951,7 @@
         paint(b, aisle);
         b.textContent = (on ? "✓ " : "+ ") + x.name;
         b.setAttribute("aria-pressed", String(on));
-        b.addEventListener("click", () => addItem(x.name, "", c?.produceId, c));
+        b.addEventListener("click", () => addItem(x.name, x.aisle, c?.produceId, c));
         wrap.append(b);
       });
       root.append(title, wrap);
@@ -1070,7 +989,7 @@
         return {
           cat,
           label: !exact && bare !== raw ? raw : cat?.name || raw,
-          aisle: state.aisleMap[cat?.id || norm(raw)] || cat?.aisle || "Other"
+          aisle: cat?.aisle || "Other"
         };
       });
   }
@@ -1165,210 +1084,112 @@
     const root = $("listGroups");
     if (!root) return;
     root.textContent = "";
+    root.className = "list-groups " + state.view + "-view";
+    document.querySelectorAll("[data-view]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.view === state.view))
+    );
 
     if (!state.items.length) {
-      const empty = document.createElement("div");
-      empty.className = "empty-state";
-      empty.textContent = "Your list is empty. Add seasonal produce or tap a weekly staple above.";
-      root.append(empty);
+      const title = document.createElement("h2");
+      title.className = "tile-heading";
+      title.textContent = `Good in ${monthName(monthNow)}`;
+      const grid = document.createElement("div");
+      grid.className = "tile-grid";
+      monthItems(monthNow)
+        .filter((p) => !state.hiddenIds.includes(p.id))
+        .sort((a, b) => (b.months[monthNow].status === "peak") - (a.months[monthNow].status === "peak"))
+        .slice(0, 6)
+        .forEach((p) =>
+          grid.append(tile({ name: p.name, produceId: p.id, aisle: "Fresh Produce" }, () => addItem(p.name, "Fresh Produce", p.id)))
+        );
+      const all = document.createElement("button");
+      all.type = "button";
+      all.className = "btn-primary";
+      all.textContent = "Add weekly staples";
+      all.addEventListener("click", () => STAPLES.forEach((s) => addItem(s.name, s.aisle)));
+      root.append(title, grid, all);
       return;
     }
 
-    const mode = $("listViewMode")?.value || "aisle";
-    const active = state.items.filter((i) => !i.ticked);
-    const done = state.items.filter((i) => i.ticked);
-
-    const sortItems = (arr) =>
-      arr.sort((a, b) => {
-        if (mode === "flat") return a.name.localeCompare(b.name);
-        const ai = SUBCATEGORY_ORDER[a.aisle] || [];
-        const as = ai.indexOf(a.subcategory);
-        const bs = ai.indexOf(b.subcategory);
-        return (as < 0 ? 99 : as) - (bs < 0 ? 99 : bs) || a.name.localeCompare(b.name);
-      });
-
-    const makeRow = (item) => {
-      const row = document.createElement("div");
-      row.className = "list-row" + (item.ticked ? " done-row" : "");
-      paint(row, item.aisle);
-
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "list-item" + (item.ticked ? " ticked" : "");
-      b.setAttribute("aria-pressed", String(item.ticked));
-      const circle = document.createElement("span");
-      circle.className = "circle-check";
-      circle.textContent = "✓";
-      const textWrap = document.createElement("span");
-      textWrap.style.minWidth = "0";
-      const text = document.createElement("span");
-      text.className = "list-item-name";
-      text.textContent = item.name;
-      textWrap.append(text);
-      if (item.quantity) {
-        const q = document.createElement("small");
-        q.className = "list-item-note";
-        q.textContent = " · " + item.quantity + (item.unit ? " " + item.unit : "");
-        textWrap.append(q);
-      }
-      b.append(circle, textWrap);
-      b.addEventListener("click", () => {
-        item.ticked = !item.ticked;
-        save();
-        renderList();
-        renderSeason();
-      });
-
-      if (item.isFavourite) {
-        const star = document.createElement("span");
-        star.className = "fav-mark";
-        star.textContent = " ★";
-        star.setAttribute("aria-label", "favourite");
-        text.append(star);
-      }
-
-      const more = document.createElement("button");
-      more.type = "button";
-      more.className = "row-more";
-      more.textContent = "⋯";
-      more.dataset.editId = item.id;
-      more.setAttribute("aria-label", "Edit " + item.name);
-      more.addEventListener("click", () => openItemSheet(item.id));
-
-      row.append(b, more);
-      return row;
+    const section = (label, items, done) => {
+      if (!items.length) return;
+      const h = document.createElement("h2");
+      h.className = "tile-heading";
+      h.textContent = label;
+      const grid = document.createElement("div");
+      grid.className = "tile-grid";
+      items
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .forEach((item) =>
+          grid.append(
+            tile(item, () => {
+              item.ticked = !item.ticked;
+              save();
+              renderList();
+              renderSeason();
+            }, done)
+          )
+        );
+      root.append(h, grid);
     };
+    AISLE_ORDER.forEach((a) => section(a, state.items.filter((i) => !i.ticked && i.aisle === a)));
+    section("In the basket", state.items.filter((i) => i.ticked), true);
+  }
 
-    const groups =
-      mode === "flat"
-        ? [{ aisle: "All items", items: sortItems([...active]) }]
-        : AISLE_ORDER.map((aisle) => ({
-            aisle,
-            items: sortItems(active.filter((i) => i.aisle === aisle))
-          })).filter((g) => g.items.length);
+  const AISLE_ICON = {
+    "Fresh Produce": "🥬", Bakery: "🍞", "Chilled & Dairy": "🥛", "Meat & Fish": "🐟",
+    Freezer: "❄️", Cupboard: "🥫", Drinks: "🧃", Household: "🧽", Other: "🛒"
+  };
 
-    groups.forEach((g) => {
-      if (!g.items.length) return;
-      const group = document.createElement("section");
-      group.className = "aisle-card";
-      paint(group, g.aisle);
-      const head = document.createElement("div");
-      head.className = "aisle-header";
-      const left = document.createElement("span");
-      left.textContent = g.aisle;
-      const right = document.createElement("span");
-      right.textContent = String(g.items.length);
-      head.append(left, right);
-      group.append(head);
-      let last = "";
-      g.items.forEach((item) => {
-        if (mode === "aisle" && item.subcategory && item.subcategory !== last) {
-          const sub = document.createElement("div");
-          sub.className = "list-subhead";
-          sub.textContent = item.subcategory;
-          group.append(sub);
-          last = item.subcategory;
-        }
-        group.append(makeRow(item));
-      });
-      root.append(group);
-    });
+  function tile(item, onTap, done) {
+    const n = norm(item.name).replace(/s$/, "");
+    const fresh = item.aisle === "Fresh Produce";
+    const p = PRODUCE.find((x) => x.id === item.produceId) ||
+      (fresh ? PRODUCE.find((x) => norm(x.name) === n) : null);
+    const known = item.produceId || item.catalogueItemId;
 
-    if (done.length) {
-      const section = document.createElement("section");
-      section.className = "done-section";
-      const toggle = document.createElement("button");
-      toggle.type = "button";
-      toggle.className = "done-toggle";
-      toggle.setAttribute("aria-expanded", String(doneOpen));
-      const tLeft = document.createElement("span");
-      tLeft.textContent = `✓ Done · ${done.length}`;
-      const tRight = document.createElement("span");
-      tRight.textContent = "Show / hide";
-      toggle.append(tLeft, tRight);
-      const content = document.createElement("div");
-      content.className = "done-items";
-      content.hidden = !doneOpen;
-      done.forEach((i) => content.append(makeRow(i)));
-      toggle.addEventListener("click", () => {
-        doneOpen = !doneOpen;
-        content.hidden = !doneOpen;
-        toggle.setAttribute("aria-expanded", String(doneOpen));
-      });
-      section.append(toggle, content);
-      root.append(section);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tile" + (done ? " ticked" : "");
+    if (done !== undefined || item.ticked !== undefined) b.setAttribute("aria-pressed", String(!!done));
+    paint(b, item.aisle);
+
+    const icon = document.createElement("span");
+    icon.className = "tile-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = fresh && known ? emojiOf(p || { name: item.name }) : known ? AISLE_ICON[item.aisle] : "🛒";
+    const name = document.createElement("span");
+    name.className = "tile-name";
+    name.textContent = item.name;
+    const chips = document.createElement("span");
+    chips.className = "tile-chips";
+    const chip = (text, kind) => {
+      const c = document.createElement("span");
+      c.className = "mini-badge " + kind;
+      c.textContent = text;
+      chips.append(c);
+    };
+    const m = p?.months?.[monthNow];
+    if (m) {
+      const flag = (m.origin || "").match(/\p{Regional_Indicator}{2}/u)?.[0] || "";
+      if (m.verification) chip(flag + " Unverified", "unverified");
+      else chip((flag + (m.status === "peak" ? " Peak" : " In season")).trim(), m.status === "peak" ? "peak" : "");
     }
+    if (p?.organicPriority === "high") chip("Organic", "organic");
+
+    b.append(icon, name, chips);
+    b.addEventListener("click", onTap);
+    return b;
   }
-
-  // ---- Item edit sheet ----
-  const editingItem = () => state.items.find((i) => i.id === editingId);
-
-  function paintFavButton(item) {
-    const b = $("itemFavBtn");
-    b.textContent = item.isFavourite ? "★ Remove from favourites" : "☆ Add to favourites";
-    b.setAttribute("aria-pressed", String(!!item.isFavourite));
-  }
-
-  function openItemSheet(id) {
-    editingId = id;
-    const item = editingItem();
-    if (!item) return;
-    $("itemSheetTitle").textContent = item.name;
-    $("itemAisle").value = item.aisle;
-    paintFavButton(item);
-    $("itemSheet").showModal();
-  }
-
-  function initItemSheet() {
-    AISLE_ORDER.forEach((a) => $("itemAisle").append(new Option(a, a)));
-    $("itemAisle").addEventListener("change", (e) => {
-      const item = editingItem();
-      if (item) editAisle(item, e.target.value);
-    });
-    $("itemFavBtn").addEventListener("click", () => {
-      const item = editingItem();
-      if (!item) return;
-      item.isFavourite = !item.isFavourite;
-      const id = item.catalogueItemId;
-      if (id) {
-        state.favourites = state.favourites.filter((x) => x !== id);
-        if (item.isFavourite) state.favourites.push(id);
-      }
-      save();
-      renderList();
-      paintFavButton(item);
-    });
-    $("itemRemoveBtn").addEventListener("click", () => {
-      const item = editingItem();
-      if (!item) return;
-      state.items = state.items.filter((x) => x.id !== item.id);
-      save();
-      $("itemSheet").close();
-      renderList();
-      renderSeason();
-      toast("Removed " + item.name);
-    });
-    $("itemSheet").addEventListener("close", () => {
-      document.querySelector(`[data-edit-id="${editingId}"]`)?.focus({ preventScroll: true });
-    });
-  }
-
-  const NAV_SCREENS = new Set([
-    "seasonScreen",
-    "guideScreen",
-    "organicScreen",
-    "originsScreen",
-    "listScreen"
-  ]);
 
   function showScreen(id) {
     document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
-    // Only highlight a bottom-nav tab when the screen is one of the five nav destinations.
-    // Evidence (sourcesScreen) is reached from the header and should not leave a stale tab active.
-    document.querySelectorAll(".nav-tab").forEach((b) => {
-      const isActive = NAV_SCREENS.has(id) && b.dataset.screen === id;
-      b.classList.toggle("active", isActive);
-    });
+    const tab = ["seasonScreen", "listScreen"].includes(id) ? id : "moreScreen";
+    document.querySelectorAll(".nav-tab").forEach((b) =>
+      b.classList.toggle("active", b.dataset.screen === tab)
+    );
+    document.querySelector(".month-control")?.classList.toggle("hidden", ["listScreen", "moreScreen", "organicScreen", "sourcesScreen"].includes(id));
+    window.scrollTo(0, 0);
     if (id === "guideScreen") renderGuide();
     if (id === "organicScreen") renderOrganic();
     if (id === "originsScreen") renderOrigins();
@@ -1383,7 +1204,6 @@
     renderOrigins();
     renderSources();
     renderList();
-    initItemSheet();
 
     $("regularsBtn")?.addEventListener("click", () => $("regularsSheet")?.showModal());
     $("pasteBtn")?.addEventListener("click", () => $("pasteSheet")?.showModal());
@@ -1421,36 +1241,105 @@
       renderOrigins();
     });
 
-    $("quickAddInput")?.addEventListener("input", renderSuggestions);
+    let suggestionIndex = -1;
+
+    $("quickAddInput")?.addEventListener("input", () => {
+      suggestionIndex = -1;
+      renderSuggestions();
+    });
     $("quickAddInput")?.addEventListener("keydown", (e) => {
       const box = $("suggestionList");
-      if (!box || box.hidden) return;
-      const options = [...box.querySelectorAll("button")];
+      const options = box ? [...box.querySelectorAll("button")] : [];
       if (e.key === "Escape") {
-        closeSuggestions();
-      } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        if (box) box.hidden = true;
+        suggestionIndex = -1;
+        return;
+      }
+      if (e.key === "ArrowDown" && options.length && box && !box.hidden) {
         e.preventDefault();
-        const step = e.key === "ArrowDown" ? 1 : -1;
-        suggestionIndex =
-          suggestionIndex < 0 && step < 0
-            ? options.length - 1
-            : (suggestionIndex + step + options.length) % options.length;
-        highlight(options);
-      } else if (e.key === "Enter" && suggestionIndex >= 0) {
+        suggestionIndex = (suggestionIndex + 1) % options.length;
+        options.forEach((o, i) => o.classList.toggle("active", i === suggestionIndex));
+        options[suggestionIndex]?.focus();
+        $("quickAddInput")?.focus();
+        return;
+      }
+      if (e.key === "ArrowUp" && options.length && box && !box.hidden) {
         e.preventDefault();
-        options[suggestionIndex]?.click();
+        suggestionIndex = suggestionIndex <= 0 ? options.length - 1 : suggestionIndex - 1;
+        options.forEach((o, i) => o.classList.toggle("active", i === suggestionIndex));
+        return;
+      }
+      if (e.key === "Enter") {
+        if (box && !box.hidden && options.length) {
+          e.preventDefault();
+          const pick = suggestionIndex >= 0 ? options[suggestionIndex] : options[0];
+          pick?.click();
+          suggestionIndex = -1;
+        }
       }
     });
     document.addEventListener("click", (e) => {
-      if (!e.target.closest(".autocomplete-wrap")) closeSuggestions();
+      if (!e.target.closest(".autocomplete-wrap")) {
+        const box = $("suggestionList");
+        if (box) box.hidden = true;
+        $("quickAddInput")?.setAttribute("aria-expanded", "false");
+        suggestionIndex = -1;
+      }
     });
 
     $("quickAddForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
-      submitQuickAdd();
+      const name = $("quickAddInput")?.value.trim();
+      if (!name) return;
+      const match = findExact(name);
+      if (match) {
+        addItem(match.name, $("quickAddAisle")?.value || match.aisle, match.produceId, match);
+      } else {
+        addItem(name, $("quickAddAisle")?.value || "Other");
+      }
+      $("quickAddInput").value = "";
+      renderSuggestions();
+      if ($("quickAddAisle")) $("quickAddAisle").value = "";
     });
 
-    $("listViewMode")?.addEventListener("change", renderList);
+    $("openAddBtn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      $("addSheet").showModal();
+      $("addStatus").textContent = "";
+      $("quickAddInput").value = "";
+      renderSuggestions();
+      $("quickAddInput").focus();
+    });
+    document.querySelectorAll("[data-view]").forEach((b) =>
+      b.addEventListener("click", () => {
+        state.view = b.dataset.view;
+        save();
+        renderList();
+      })
+    );
+    ["guideScreen", "organicScreen", "originsScreen", "sourcesScreen"].forEach((id) => {
+      const back = document.createElement("button");
+      back.type = "button";
+      back.className = "text-btn";
+      back.textContent = "‹ More";
+      back.addEventListener("click", () => showScreen("moreScreen"));
+      $(id).prepend(back);
+    });
+    $("appVersion").textContent = APP_VERSION;
+    $("updateBtn").addEventListener("click", async () => {
+      try {
+        const reg = await navigator.serviceWorker.getRegistration();
+        await reg.update();
+        toast("Checked for updates");
+      } catch (_) {
+        toast("Could not check for updates");
+      }
+    });
+    const header = document.querySelector(".app-header");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 48) header.classList.add("compact");
+      else if (window.scrollY < 4) header.classList.remove("compact");
+    }, { passive: true });
     $("clearTickedBtn")?.addEventListener("click", () => {
       state.items = state.items.filter((i) => !i.ticked);
       save();
