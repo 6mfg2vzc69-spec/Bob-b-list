@@ -1,38 +1,56 @@
-# Bob’s List — updated application
+# Bob’s List — v2026.12.29-3
 
-## What is included (v4)
-- `index.html` — application structure and navigation
-- `styles.css` — responsive mobile-first visual design
-- `app.js` — seasonal browsing, search, filters, evidence views and shopping-list behaviour
-- `data.js` — active 146-item research-backed produce dataset and 41-source register
-- `manifest.json`, `sw.js`, icons — installable PWA assets
-- `research/UK_Produce_Buying_Intelligence_Master_v1.xlsx` — supporting research workbook
+UK seasonal produce intelligence + practical grocery shopping list. Installable PWA.
+
+## What’s in this release
+
+### Fixes from senior review (v3)
+- **Service worker** — navigation offline fallback tries matching the request, then `./index.html`, then `./`; core assets are required on install, icons are best-effort; cache name `bobs-list-v2026.12.29-3`; `controllerchange` toast + reload on update.
+- **Nav active state** — Evidence (`sourcesScreen`) no longer leaves a stale bottom-tab highlighted; single `data-screen` listener.
+- **List dedupe** — post-migration merge of duplicate produceIds / names (e.g. pear + pears); `aisleMap` now persists aisle overrides.
+- **Autocomplete** — ArrowUp / ArrowDown highlight suggestions; Enter selects highlighted or first.
+- **CSS** — removed duplicate `background` / `width` declarations on produce cards and paste field.
+- **Manifest** — clearer description string.
+
+### Earlier fixes (v2)
+- **DOM / CSS / JS alignment** — produce cards, dialogs, list colouring and “hidden” state share one structure.
+- **Safe rendering** — `createElement` / `textContent` instead of `innerHTML` templates.
+- **Non-mutating produce merge** — canonical `PRODUCE` array; original `BOBS_DATA` untouched.
+- **Hide / restore** — per-card hide; restore only when needed.
+
+### Unchanged
+- Research dataset (`data.js`) and source register.
+- Local-storage migration from v1–v3 keys into v4.
+- Autocomplete catalogue, aisle grouping, paste-list flow, organic / origins / evidence screens.
+
+## Files
+
+| File | Role |
+|------|------|
+| `index.html` | App shell, navigation, dialogs |
+| `styles.css` | Mobile-first styles (cards, sheets, list, nav) |
+| `app.js` | Behaviour, catalogue, list state |
+| `data.js` | 146-item research-backed produce dataset + sources |
+| `manifest.json` | PWA manifest |
+| `sw.js` | Offline cache |
+| `*.png` | Icons (192 / 512 / maskable / apple-touch) |
 
 ## Run locally
-Serve this folder from a local web server (rather than opening `index.html` as a file) so the service worker and installable-app features work. For example:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Open `http://localhost:8000`. A static server is required so the service worker and relative asset paths work.
 
-## Main features
-1. Seasonal produce browser with month selector, search and filters.
-2. Monthly overview calendar.
-3. Organic purchasing-priority view with PAN UK and HSE figures kept distinct.
-4. Origin view showing monthly origin notes and common UK import partners.
-5. Evidence register with source links and limitations.
-6. Shopping list, weekly staples, ticking off and removal.
-7. Existing saved shopping-list data is migrated from the previous v1/v2 local-storage keys where available.
+## Research guardrails (unchanged)
 
-## Research and interpretation guardrails
-- The dataset is a research-backed draft, not a live retailer feed.
-- Import partners are not automatically the best-quality or most sustainable origins.
-- Month-specific origin suggestions with draft verification status must not be presented as verified current retailer sourcing.
-- Organic priority is not a food-safety rating. Residue detection, multiple residues, MRL exceedance and health risk are distinct.
-- Missing evidence is not treated as a zero-impact score.
-- Retailer pack labels and production method should be checked when shopping.
+- Dataset is a research-backed **draft**, not a live retailer feed.
+- Import partners are **not** quality or sustainability rankings.
+- Month-specific origins marked “unverified” / “draft-origin-lead” must be checked against the pack label.
+- Organic priority is a purchasing-budget signal based on multiple-residue prevalence, **not** a food-safety rating.
+- Always prefer the labelled origin and production method when shopping.
 
-## Deployment
-Upload the contents of this folder to the same static hosting location as the existing app, replacing the old `index.html`, `styles.css`, `app.js`, `data.js`, `manifest.json` and `sw.js` together. Keep the icon files at the same relative paths. The service-worker cache version has been incremented to force the updated assets to load.
+## Deploy
+
+Upload the entire folder, replacing the previous `index.html`, `styles.css`, `app.js`, `data.js`, `manifest.json` and `sw.js` together. Keep icon paths identical. The new cache name forces a clean asset refresh.

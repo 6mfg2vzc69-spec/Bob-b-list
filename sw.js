@@ -1,12 +1,16 @@
+const CACHE_NAME = "bobs-list-v2026.12.29-3";
 
-const CACHE_NAME = "bobs-list-v2026.12.29-1";
-
-const ASSETS = [
+// Core shell — install must succeed even if a non-critical asset fails.
+const CORE_ASSETS = [
   "./",
+  "./index.html",
   "./styles.css",
   "./data.js",
   "./app.js",
-  "./manifest.json",
+  "./manifest.json"
+];
+
+const ICON_ASSETS = [
   "./apple-touch-icon-180.png",
   "./icon-192.png",
   "./icon-512.png",
@@ -15,58 +19,97 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      // Core assets: fail install if these cannot be cached.
+      await cache.addAll(CORE_ASSETS);
+      // Icons: best-effort; missing icons must not abort install.
+      await Promise.all(
+        ICON_ASSETS.map((url) =>
+          cache.add(url).catch((err) => {
+            console.warn("[sw] optional asset failed:", url, err);
+          })
+        )
+      );
+      await self.skipWaiting();
+    })()
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
         keys
-          .filter(key =>
-            key.startsWith("bobs-list-") &&
-            key !== CACHE_NAME
-          )
-          .map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
+          .filter((key) => key.startsWith("bobs-list-") && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      );
+      await self.clients.claim();
+    })()
   );
 });
 
+async function offlineShell() {
+  return (
+    (await caches.match("./index.html")) ||
+    (await caches.match("./")) ||
+    (await caches.match("/index.html")) ||
+    Response.error()
+  );
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-
   if (url.origin !== self.location.origin) return;
 
-  // HTML navigation: network first, cached fallback.
+  // HTML navigation: network first, then any matching cache entry, then shell.
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
-        .then(response => {
+      (async () => {
+        try {
+          const response = await fetch(request);
           if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME)
-              .then(cache => cache.put("./", copy));
+            const cache = await caches.open(CACHE_NAME);
+            // Store under both the request URL and the canonical shell keys.
+            cache.put(request, response.clone());
+            cache.put("./", response.clone());
+            cache.put("./index.html", response.clone());
           }
           return response;
-        })
-        .catch(async () => {
-          return await caches.match("./");
-        })
+        } catch (_) {
+          return (
+            (await caches.match(request)) ||
+            (await offlineShell())
+          );
+        }
+      })()
     );
     return;
   }
 
-  // Static assets: cache first, network fallback.
+  // Static assets: cache first, network fallback, then nothing.
   event.respondWith(
-    caches.match(request)
-      .then(cached => cached || fetch(request))
+    (async () => {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+      try {
+        const response = await fetch(request);
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          cache.put(request, response.clone());
+        }
+        return response;
+      } catch (_) {
+        // Last resort for document-like requests only.
+        if (request.destination === "document") {
+          return offlineShell();
+        }
+        return Response.error();
+      }
+    })()
   );
 });
